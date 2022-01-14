@@ -1,4 +1,4 @@
-To get started, join the SXS slack. Slack is a messenger tool where you can share questions, show code snippets / error messages, share plots, etc. Our workspace is
+To get started, join the EMPHATIC Slack workspace. [Slack](https://slack.com/) is a messenger tool where you can share questions, show code snippets / error messages, share plots, etc. Our workspace is:
 
 `emphatic-t1396.slack.com`
 
