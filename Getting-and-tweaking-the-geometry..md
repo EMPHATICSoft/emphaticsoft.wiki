@@ -75,11 +75,9 @@ process_name: EVD
 
 services:
 {
-  RandomNumberGenerator: {} #ART native random number generator
-#  Geometry:  @local::standard_geometry
+   ... 
   Geometry:  @local::tweaked_geometry#
-# and so forth.. 
-
+  ....
 
 ` 
  Note that the yaw angle for station 3, detector 1 has not been set in the tweaked geometry fcl file. The fhicl package has been intentionally constructed that, such on can give a default value for any given parameter, and, the user code skips over missing instance of such parameter.  So, to revert to the nominal geometry, no change in the C++ code is needed, and it will run as expected. 
