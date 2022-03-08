@@ -66,7 +66,8 @@ END_PROLOG
 ` 
  The default geometry is still the uncorrected one, phase1-test.gdml, but we added on correction. In the reconstruction, or, in the event display package, one can easily update the reference to this new geometry in the evd.fcl file:
 
-`#include "GeometryTweaked1.fcl"
+`
+#include "GeometryTweaked1.fcl"
 
 process_name: EVD
 
