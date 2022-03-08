@@ -53,6 +53,7 @@ Let us focus on what we have to do at the level of C++, in Geometry_service.cxx 
    A new fcl file needs to be created.  This GeometryTweaked1.fcl reads:
 
 `
+
 BEGIN_PROLOG
 
 tweaked_geometry:
@@ -67,6 +68,7 @@ END_PROLOG
  The default geometry is still the uncorrected one, phase1-test.gdml, but we added on correction. In the reconstruction, or, in the event display package, one can easily update the reference to this new geometry in the evd.fcl file:
 
 `
+
 #include "GeometryTweaked1.fcl"
 
 process_name: EVD
@@ -77,6 +79,7 @@ services:
 #  Geometry:  @local::standard_geometry
   Geometry:  @local::tweaked_geometry#
 # and so forth.. 
+
 
 ` 
  Note that the yaw angle for station 3, detector 1 has not been set in the tweaked geometry fcl file. The fhicl package has been intentionally constructed that, such on can give a default value for any given parameter, and, the user code skips over missing instance of such parameter.  So, to revert to the nominal geometry, no change in the C++ code is needed, and it will run as expected. 
