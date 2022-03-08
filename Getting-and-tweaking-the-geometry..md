@@ -45,8 +45,7 @@ Let us focus on what we have to do at the level of C++, in Geometry_service.cxx 
       }
       const double ssd3Yaw = pset.get<double>("SSD3_1_Yaw", 0.);
       //
-      // etc....      
-`
+      // etc....      `
 
    The geometry file name has been initialized to "none" in the constructor, such that this method can be called multiple time without having to overwrite the entire fGeometry data structure. On the second round, we improve (tentatively) improve the alignment by imposing a small pitch angle for Station 1, first detector.   
 
@@ -60,9 +59,8 @@ Let us focus on what we have to do at the level of C++, in Geometry_service.cxx 
       SSD1_0_Pitch : 0.001
    }
 
-   END_PROLOG
+   END_PROLOG` 
 
-` 
  The default geometry is still the uncorrected one, phase1-test.gdml, but we added on correction. In the reconstruction, or, in the event display package, one can easily update the reference to this new geometry in the evd.fcl file:
 
 `#include "GeometryTweaked1.fcl"
@@ -73,9 +71,8 @@ Let us focus on what we have to do at the level of C++, in Geometry_service.cxx 
   {
      ... 
     Geometry:  @local::tweaked_geometry#
-    ....
+    ....` 
 
-` 
  Note that the yaw angle for station 3, detector 1 has not been set in the tweaked geometry fcl file. The fhicl package has been intentionally constructed that, such on can give a default value for any given parameter, and, the user code skips over missing instance of such parameter.  So, to revert to the nominal geometry, no change in the C++ code is needed, and it will run as expected. 
 
  This has a drawback, though: if there is a typo in fcl file, the expected C++ variable will not be updated, and we will get it wrong. 
