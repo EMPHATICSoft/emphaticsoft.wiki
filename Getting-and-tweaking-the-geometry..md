@@ -54,8 +54,7 @@ Let us focus on what we have to do at the level of C++, in Geometry_service.cxx 
    A new fcl file needs to be created.  This GeometryTweaked1.fcl reads:
 
 `
-
-   BEGIN_PROLOG
+  BEGIN_PROLOG
 
    tweaked_geometry:
    {
