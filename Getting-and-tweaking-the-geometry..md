@@ -14,8 +14,8 @@ Always, and forever, Got to have  those around, I am told with a good cup of cof
   This is the "art" way, and this is the one documented here. Programming by example is appropriate here.  So let us suppose we find out the SSD detectors, assumed to be perfectly flat, are not perfectly aligned along our reference, Cartesian reference frame.  That is we have to introduce roll``, pitch and yaw angles for some (or all) SSD detectors. Such small numbers, expressed in radians, or degree, are properties of the class emph::geom::Detector.  This is a trivial extension to implement, for each Detector in the geometry file, we add three double, initialized to zero in the constructor:
 
 `Detector::Detector() :
-      fName(""), fPos(-1e6,-1e6,-1e6), fDz(-99999), fWidth(0.), fHeight(0.), fRoll(0.), fYaw(0.), fPitch(0.)
-`
+      fName(""), fPos(-1e6,-1e6,-1e6), fDz(-99999), fWidth(0.), fHeight(0.), fRoll(0.), fYaw(0.), fPitch(0.)`
+
  There are corresponding setters and getters in the   emph::geom::Detector
 
 Let us focus on what we have to do at the level of C++, in Geometry_service.cxx  and in the fcl file. First, in the C++, Geometry package, in emph::geo::GeometryService class, we extend the functionality of the reconfigure method:
@@ -45,9 +45,9 @@ Let us focus on what we have to do at the level of C++, in Geometry_service.cxx 
       }
       const double ssd3Yaw = pset.get<double>("SSD3_1_Yaw", 0.);
       //
-      // etc....  
-    
+      // etc....      
 `
+
    The geometry file name has been initialized to "none" in the constructor, such that this method can be called multiple time without having to overwrite the entire fGeometry data structure. On the second round, we improve (tentatively) improve the alignment by imposing a small pitch angle for Station 1, first detector.   
 
    A new fcl file needs to be created.  This GeometryTweaked1.fcl reads:
