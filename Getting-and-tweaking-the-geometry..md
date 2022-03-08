@@ -5,7 +5,7 @@
    * art : Our event display, offline reconstruction, and probably other packages do use art services, and a basic one is the Geometry. See  .../emphaticsoft/Geometry/Geometry_service.h.  
    * emphaticsoft is our umbrella, in a layman sense, a framework. 
 ## Managing the geometry
-   We obviously do need a reference version, and a volatile one, to establish our alignment or explore possible systematic uncertainties. So how we change the geometry? Two (or more?) options comes to mind: 
+   We obviously do need a reference version, and a volatile one, to establish our alignment or explore possible systematic uncertainties. So how do we change the geometry? Two (or more?) options comes to mind: 
 ###  Perl Scripting.
 That is, always change the perl script hard-coded data, regenerate the gdml file, and run art using this new file. This is straightforward, but might be error prone, as the new information, say a small change in the Z location of a SSD plane, is buried in a lot of extraneous details, unrelated to the ongoing study. 
 ### A root file. 
