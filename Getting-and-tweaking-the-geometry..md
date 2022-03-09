@@ -83,11 +83,14 @@ Let us focus on what we have to do at the level of C++, in Geometry_service.cxx 
 
 Suppose now we are more or less happy with the SSD alignment, and we want to make a real release, and go for production.  We have choices:
 
-* We either create a new gdml file, with the update positions. 
+* We either create a new gdml file, with the update positions. Or.. 
 * In the C++, in the Geometry.cxx,  we update the default values (with respect to the fcl) for all positions, 2nd order deltas, or angles, in the constructor of this class.  
 * Create an agreed up fcl file, say GeomAlignmentPhase1April2023V6a.fcl, with all the correct value.   
 
-  The first option has again the problem of "perl maintenance", too many irrelevant parameters. The 2nd or 3rd option could be adopted, it will a (self-declared) art expert to pontificate, a bit, before making a decision.. 
+  The first option has again the problem of "perl maintenance", too many irrelevant parameters. Yet, as this file is used in the simulation, and it is not easy to disentangle the Geant4 Geometry to GDML inerface, this is indeed the preferred solution. Note that a set of rotation angles will have probably need to be revised or introduced for the SSD. 
+
+    The 2nd or 3rd option is only for systematic studies, or to establish the best alignment from data. 
+
 
 
    
