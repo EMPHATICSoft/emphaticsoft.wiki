@@ -8,7 +8,8 @@ Want to use an art Service?  Eg, if you need to use the ChannelMap, Geometry, Ma
 art::ServiceHandle<runhist::RunHistoryService> rhs;
 auto rh = rhs->RunHist(); // get a pointer to the actual RunHistory object
 // now do something useful
-std::cout << "Using " << rh->GeoFile() << " for the Geometry GDML file for run " << rh->Run() << std::endl;
+std::cout << "Using " << rh->GeoFile() << " for the Geometry GDML file for run " 
+          << rh->Run() << std::endl;
 ```
 and in your CMakeLists.txt file in your package, be sure to include the libraries for both the package and service, eg:
 
