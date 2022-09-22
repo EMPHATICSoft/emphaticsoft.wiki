@@ -9,8 +9,9 @@ For details about running on the grid see [EMPHATIC Production](https://github.c
 
 Want to use an art Service?  If you need to use the ChannelMap, Geometry, MagneticField or RunHistory, then here's what you need to do in your code (an example):
 
-`art::ServiceHandle<runhist::RunHistoryService> rhs;`
-`auto rh = rhs->RunHist(); // get a pointer to the actual RunHistory object`
-`// now do something useful`
-`std::cout << "Using " << rh->GeoFile() << " for the Geometry GDML file for run " << rh->Run() << std::endl;`
-
+```
+art::ServiceHandle<runhist::RunHistoryService> rhs;
+auto rh = rhs->RunHist(); // get a pointer to the actual RunHistory object
+// now do something useful
+std::cout << "Using " << rh->GeoFile() << " for the Geometry GDML file for run " << rh->Run() << std::endl;
+```
