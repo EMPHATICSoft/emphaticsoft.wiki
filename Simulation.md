@@ -5,6 +5,11 @@ There are several packages related to the simulation:
 * `SimulationBase`: contains a bunch of basic classes common to all simulations ("truth", "trajectory", "particle", etc.)
 * `Simulation`: contains classes that are bit more experiment-specific
 * `G4Base`: contains classes that are common to experiments using G4 (no art dependence)
-* `G4EMPH`: contains the code that does interfaces art with G4
+* `G4EMPH`: contains the code that interfaces art with G4, and modules to create beam particles and track them through the spectrometer.  
 * `MCValidation`: a simple analysis module that is intended to validate the output of an art simulation job
+
+To run a simulation job, execute the following:
+
+```> art -c g4gen_job.fcl -n 10000```
+
 
