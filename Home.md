@@ -6,5 +6,5 @@ One of the first things you will need to do is get [Computing Access](https://gi
 You should also join the [EMPHATIC Slack](https://github.com/EMPHATICSoft/emphaticsoft/wiki/Slack).
 
 * details about running on the grid see [EMPHATIC Production](https://github.com/EMPHATICSoft/emphaticsoft/wiki/Production).
-* details about using an art Service, see [Using Services](https://github.com/EMPHATICSoft/emphaticsoft/wiki/Services).
-* [All about the simulation (G4EMPH)](https://github.com/EMPHATICSoft/emphaticsoft/wiki/Simulation)
+* details about using an art service, see [art Services](https://github.com/EMPHATICSoft/emphaticsoft/wiki/Services).
+* details about the simulation, i.e. G4EMPH, see [EMPHATIC Simulation](https://github.com/EMPHATICSoft/emphaticsoft/wiki/Simulation)
