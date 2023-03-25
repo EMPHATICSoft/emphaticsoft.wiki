@@ -5,8 +5,9 @@ All things related to the EMPHATIC software ([emphaticsoft](https://github.com/E
 One of the first things you will need to do is get [Computing Access](https://github.com/EMPHATICSoft/emphaticsoft/wiki/Computing-Access). 
 You should also join the [EMPHATIC Slack](https://github.com/EMPHATICSoft/emphaticsoft/wiki/Slack).
 
-* How to run on the grid see [EMPHATIC Production](https://github.com/EMPHATICSoft/emphaticsoft/wiki/Production).
-* How to use an art service, see [art Services](https://github.com/EMPHATICSoft/emphaticsoft/wiki/Services).
+* [EMPHATIC Production](https://github.com/EMPHATICSoft/emphaticsoft/wiki/Production)
+* How to [run on the grid](https://github.com/EMPHATICSoft/emphaticsoft/wiki/RunningOnGrid)
+* How to use an art service, see [art Services](https://github.com/EMPHATICSoft/emphaticsoft/wiki/Services)
 * All about the simulation, i.e. G4EMPH, see [EMPHATIC Simulation](https://github.com/EMPHATICSoft/emphaticsoft/wiki/Simulation)
 * All about [EMPHATIC databases](https://github.com/EMPHATICSoft/emphaticsoft/wiki/Databases)
 
