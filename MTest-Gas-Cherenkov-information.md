@@ -22,3 +22,29 @@
     - _Cherenkov mirror alignment procedure_
     - _MTest Downstream Cherenkov PMT Data May 2019_ (mirror alignment data)
 
+# Gas pressure
+
+## Live monitoring of the pressures values:
+
+https://www-bd.fnal.gov/synoptic/display/MTest/mtest-15
+
+(See the signal names below)
+
+## Accessing history of pressures, and counts:
+
+1. Open ACNET archive page: https://www-bd.fnal.gov/D44/d44_ajax.html
+2. In the first column (Name), type the signal name (see below)
+3. In the second column (Node), select an event at which the value should be plotted. Full list of event can be found at https://www-bd.fnal.gov/controls/hardware_vogel/tclk.htm E.g., a reasonable choice is end of spill: `FixTr(DUE10) Event e,36,200`
+4. Select other options to either plot or retrieve the data. The time in the data series is given in seconds, w.r.t. to the specified start time (T1).
+
+Signal names:
+- F:MT5CP2 - upstream detector iFix pressure sensor
+- F:MT5CPR - upstream detector pressure sensor
+- F:MT6CP2 - downstream detector iFix pressure sensor 
+- F:MT6CPR - downstream detector pressure sensor
+
+Note, the two pressure sensors show different values, and the "iFix" ones seem to correspond to the values displayed in the iFix interface used to set the pressures in the Control Room.
+
+- F:TBCCDI - downstream detector inner PMT counts
+- F:TBCCDO - downstream detector outer PMT counts (doesn't seem to work as of 2022/2023)
+- F:MT6SC1 - scaler 1
