@@ -22,6 +22,8 @@
     - _Cherenkov mirror alignment procedure_
     - _MTest Downstream Cherenkov PMT Data May 2019_ (mirror alignment data)
 
+This page seems to display rotation counts of the screws controlling the mirror positions https://www-bd.fnal.gov/synoptic/display/MTest/mtest-Cherenkov-tuning
+
 # Gas pressure
 
 ## Live monitoring of the pressures values:
