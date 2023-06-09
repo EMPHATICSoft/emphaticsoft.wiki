@@ -48,20 +48,17 @@ Going into StandardRecord.h
 
 Going into classes_def.xml
 - copy SRAring and SRAringBranch sections and change the names 
-- get rid of class version =10 checksum line because build takes care of that
+- get rid of `<version ClassVersion="..." checksum=".."/>`  line because build takes care of that
 
 Go to build directory 
 - run `ninja` 
 - should get error, the first time, but this is expected, run `ninja` again
-- go back to classes_def.xml (located at /emphaticsoft/StandardRecord) and you can see that a check sum line was added for SSDClust and SSDCLustBranch
+- if you go back to classes_def.xml , you can see that a check sum line was added for SSDClust and SSDCLustBranch
 
-these are all the necessary changes to emphaticsoft/StandardRecord
+These are all the necessary changes to emphaticsoft/StandardRecord
+Go to: `emphaticsoft/CAFMaker`
 
-
-
-- Moving on to CAFMaker (located at: emphaticsoft/CAFMaker) 
-
-- going into: CAFMaker_module.cc    
+Going into CAFMaker_module.cc    
 - Add RecoBase header file in // emphaticsoft includes section (line 44). Example: add line  #include "RecoBase/SSDCluster.h" 
 -  Going to the producer section (lines 160-208), commenting out the // Get ARing info from ARichReco section (lines 188-199), and replacing with a section that gets the info you need. 
 	- Example:     
@@ -78,18 +75,18 @@ these are all the necessary changes to emphaticsoft/StandardRecord
 	-       srSSDClust.avgstrip = ssdclusters[clusterId].AvgStrip();
 	-     } // end for clusterId
 
-- going into: CAFMaker.fcl
-- add SSDClustLabel: "ssdclustreco" line after line 9
+Going into CAFMaker.fcl
+- add `SSDClustLabel: "ssdclustreco" ` (after line 9)
 
-- going into: CAFMakerParams.h
-- add    Atom<string> SSDClustLabel    {Name("SSDClustLabel")};  after line 28 
+Going into CAFMakerParams.h
+- add    `Atom<string> SSDClustLabel    {Name("SSDClustLabel")}; ` (after line 28)
 
-- going into: CMakeLists.txt
-- add RecoBase after line 20
-- add RecoBase after line 46
+Going into CMakeLists.txt
+- add `RecoBase` (after line 20)
+- add `RecoBase` (after line 46)
 
-- going into: prod_reco_caf_job.fcl 
-- add #include "Geometry.fcl" after line 2
+Going into prod_reco_caf_job.fcl 
+- add `#include "Geometry.fcl" ` (after line 2)
 - add #include "MakeSSDClusters.fcl" after line 6  (i added SSDCalibration.fcl for SSD hits, is this right or should I make a fcl file isn SSDReco called MakeSSDHits.fcl or something completly diffrent?)
 - add Geometry:   @local::standard_geometry after line 17
 - add   ssdclusts: @local::standard_ssdclust  to producers after line 41
