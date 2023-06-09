@@ -20,7 +20,7 @@ Make sure to clone newest version of git repository, and build
 
 Go to: `emphaticsoft/StandardRecord/` 
 
-- make copies of SRARing.cxx , SRAing.h , SRARingBranch.cxx and SRARingBranch.h(Example: SRSSDClust.cxx , SRSSDClust.h , SRSSDClustBranch.cxx and SRSSDClustBranch.h). 
+- make copies of SRARing.cxx , SRAing.h , SRARingBranch.cxx and SRARingBranch.h (Example: SRSSDClust.cxx , SRSSDClust.h , SRSSDClustBranch.cxx and SRSSDClustBranch.h). 
 
 Going into .cxx file (SRSSDClust.cxx)
 - replace every instance of ARing with SSDClust (lines 2,7,11,21, and 26)
