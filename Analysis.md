@@ -111,9 +111,7 @@ these are all the necessary changes to emphaticsoft/StandardRecord
 
 - no changes made to cafmaker_job.fcl , classes.h , classes_def.xml 
 
- *****need to make sure JP or GD say this is correct***
-
-edit geometry fcl file  (located at: emphaticsoft/Geometry/service)
-- change line 5 to:  GeoFileName: "gdml/phase1c.gdml"
+edit geometry fcl file located at: 'emphaticsoft/Geometry/service'
+- change line 5 to:  'GeoFileName: "gdml/phase1c.gdml" '
 
   
