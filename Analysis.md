@@ -18,7 +18,7 @@ If you haven't already follow the README instructions located at https://github.
   
 Make sure to clone newest version of git repository, and build  
 
-Go to: `emphaticsoft/StandardRecord/` 
+Go to `emphaticsoft/StandardRecord/` 
 
 - make copies of SRARing.cxx , SRAing.h , SRARingBranch.cxx and SRARingBranch.h (Example: SRSSDClust.cxx , SRSSDClust.h , SRSSDClustBranch.cxx and SRSSDClustBranch.h). 
 
@@ -34,13 +34,13 @@ Going into .h file (SRSSDClust.h)
 
 Going into Branch.cxx file (SRSSDClustBranch.cxx)
 - replace every instance of ARing with SSDClust  (lines 2,3,7,12,18, and 23)
-- replace narich with nclust (lines 13, and 25)
-- replace arich with clust (line 25)
+- replace `narich` with `nclust` (lines 13, and 25)
+- replace `arich` with `clust` (line 25)
 
 Going into Branch.h file (SRSSDClustBranch.h)
 - replace every instance of SRARing with SRSSDClust  (lines 2,4,5,6,13,16,17,19, and 28) 
-- replace narich with nclust (line 20)
-- replace arich with clust (line 19)
+- replace `narich` with `nclust` (line 20)
+- replace `arich` with `clust` (line 19)
 
 Going into StandardRecord.h
 - add: `#include "StandardRecord/SRSSDClustBranch.h"` (after line 15)
@@ -55,8 +55,10 @@ Go to build directory
 - should get error, the first time, but this is expected, run `ninja` again
 - if you go back to classes_def.xml , you can see that a check sum line was added for SSDClust and SSDCLustBranch
 
-These are all the necessary changes to emphaticsoft/StandardRecord
-Go to: `emphaticsoft/CAFMaker`
+These are all the necessary changes to emphaticsoft/StandardRecord  
+
+
+Go to `emphaticsoft/CAFMaker`
 
 Going into CAFMaker_module.cc    
 - Add RecoBase header file in // emphaticsoft includes section (line 44). Example: add line  #include "RecoBase/SSDCluster.h" 
@@ -87,19 +89,15 @@ Going into CMakeLists.txt
 
 Going into prod_reco_caf_job.fcl 
 - add `#include "Geometry.fcl" ` (after line 2)
-- add #include "MakeSSDClusters.fcl" after line 6  (i added SSDCalibration.fcl for SSD hits, is this right or should I make a fcl file isn SSDReco called MakeSSDHits.fcl or something completly diffrent?)
-- add Geometry:   @local::standard_geometry after line 17
-- add   ssdclusts: @local::standard_ssdclust  to producers after line 41
-- add ssdclusts to analyzers in line 47 ( makecaf:   [ arichreco, ssdclusts, cafmaker ] )
+- add `#include "MakeSSDClusters.fcl" ` (after line 6) 
+- add `Geometry:   @local::standard_geometry` (after line 17)
+- add `ssdclusts: @local::standard_ssdclust ` to producers (after line 41)
+- add ssdclusts to analyzers in line 47 should now be `makecaf:   [ arichreco, ssdclusts, cafmaker ]`
 - comment out lines 48-54
-- since MakeSSDClusters.fcl has FillTTree set to true add ( physics.producers.ssdclust.FillTTree false ) after line 56 
-- which is a way to hardcode an override
-- ideally what you do is you make a new configuration in MakeSSDClusters.fcl so set the standard to false so it doesn't fill the tree and then make the new configuration called debug_ssdclust: and then say FillTTree: true and then if you wanted to run that in your fcl you would change  ssdclusts: @local::standard_ssdclust  in producers to  ssdclusts: @local::debug_ssdclust
-- add (physics.producers.ssdclusts.CheckDQ: false) so it doesn't check the Data Quality
+- since MakeSSDClusters.fcl has FillTTree set to true, add `physics.producers.ssdclust.FillTTree false` (after line 56) to hardcode an override
+- add `physics.producers.ssdclusts.CheckDQ: false` so it doesn't check the Data Quality
 
-- no changes made to cafmaker_job.fcl , classes.h , classes_def.xml 
-
-edit geometry fcl file located at: 'emphaticsoft/Geometry/service'
-- change line 5 to:  'GeoFileName: "gdml/phase1c.gdml" '
+Go to `emphaticsoft/Geometry/service`
+- change line 5 to `GeoFileName: "gdml/phase1c.gdml" `
 
   
