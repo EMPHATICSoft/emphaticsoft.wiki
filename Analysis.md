@@ -25,41 +25,34 @@ Go to: `emphaticsoft/StandardRecord/`
 Going into .cxx file (SRSSDClust.cxx)
 - replace every instance of ARing with SSDClust (lines 2,7,11,21, and 26)
 - For simplicity of the demo, we'll only fill average strip for the SSDCluster 
-- add `avgstrip(std::numeric_limits<float>::signaling_NaN())` and delete the rest in namespace caf (lines 13-16)
+- add `avgstrip(std::numeric_limits<float>::signaling_NaN())` and delete everything else in `namespace caf` (lines 12-16)
 - delete lines 28 and 29 and replace with `avgstrip = -5`;  
-
 
 Going into .h file (SRSSDClust.h)
 - replace every instance of ARing with SSDClust (lines 2,4,5,12,15,16, and 27)
-- add avgstrip as a float value (basically replacing radius) and delete the rest (lines 18-20)
-- can also delete #include "StandardRecord/SRVector3D.h" since that is not being used here
+- change the variables in the public class (lines 18-20) and replace with variables you are looking for
 
-- make copies of SRARingBranch.cxx and SRARingBranch.h (SRSSDClustBranch.cxx and SRSSDClustBranch.h)
-
-Going into: SRSSDClustBranch.cxx
+Going into Branch.cxx file (SRSSDClustBranch.cxx)
 - replace every instance of ARing with SSDClust  (lines 2,3,7,12,18, and 23)
 - replace narich with nclust (lines 13, and 25)
 - replace arich with clust (line 25)
 
-- going into: SRSSDClustBranch.h
+Going into Branch.h file (SRSSDClustBranch.h)
 - replace every instance of SRARing with SRSSDClust  (lines 2,4,5,6,13,16,17,19, and 28) 
 - replace narich with nclust (line 20)
 - replace arich with clust (line 19)
 
-- going into: StandardRecord.h
-- There are currently two branches, which are the header branch (holds run and sub run info, located at: StandardRecord/SRHeader.h ) and the ARing branch (holds # of hits, radius of Aring, located at: StandardRecord/SRARing.h) 
-- This is all info that we would have already filled when running the reco module, then CAF fills the branch with the info that the algorithm returned, so very much dependent on reco modules   
-- To make a new CAF:
-- add: #include "StandardRecord/SRSSDClustBranch.h" after line 15
-- add  SRSSDClustBranch cluster; to public class after line 32
-- since we've introduced a new class, we have to introduce the defined new class to the classes_def.xml file
+Going into StandardRecord.h
+- add: `#include "StandardRecord/SRSSDClustBranch.h"` (after line 15)
+- add  `SRSSDClustBranch cluster;` to public class (after line 32)
 
-- going into: classes_def.xml
+Going into classes_def.xml
 - copy SRAring and SRAringBranch sections and change the names 
-- get rid of class version =10 checksum line bc build takes care of that
+- get rid of class version =10 checksum line because build takes care of that
 
-- go to build directory and run ninja 
-- should get error, the first time you build, but this is expected, build again
+Go to build directory 
+- run `ninja` 
+- should get error, the first time, but this is expected, run `ninja` again
 - go back to classes_def.xml (located at /emphaticsoft/StandardRecord) and you can see that a check sum line was added for SSDClust and SSDCLustBranch
 
 these are all the necessary changes to emphaticsoft/StandardRecord
