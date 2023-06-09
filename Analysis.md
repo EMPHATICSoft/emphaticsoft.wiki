@@ -14,24 +14,21 @@ In order to produce a CAF file one needs to have an input ROOT file that contain
 
 
 
-- If you haven't already follow the README instructions located at https://github.com/EMPHATICSoft/emphaticsoft#setting-up to 
+If you haven't already follow the README instructions located at https://github.com/EMPHATICSoft/emphaticsoft#setting-up to set up the code for the first time on emphaticgpvm01.fnal.gov
   
-   set up the code for the first time on emphaticgpvm01.fnal.gov
-  
-- Make sure to clone newest version of git repository, and build  
+Make sure to clone newest version of git repository, and build  
 
--  go to: `emphaticsoft/StandardRecord/` 
+Go to: `emphaticsoft/StandardRecord/` 
+
 - make copies of SRARing.cxx  and SRAing.h (Example: SRSSDClust.cxx and SRSSDClust.h)
 
-going into .cxx file (SRSSDClust.cxx)
+Going into .cxx file (SRSSDClust.cxx)
 - replace every instance of ARing with SSDClust (lines 2,7,11,21, and 26)
 - For simplicity of the demo, we'll only fill average strip for the SSDCluster 
-- (dont think this point is needed, since no edits are made here)  since SSDClusters don't have the same info as ARings do in them, we have to go back to line 89 of: MakeSSDClusters_module.cc (located at: /emphaticsoft/SSDReco) where the SSDCluster vector is being produced, which is what we want to build, and put into our TTree
-- If you want to see all of the information SSDCluster holds, go to the header file: /emphaticsoft/RecoBase/SSDCluster.h
-- add avgstrip(std::numeric_limits<float>::signaling_NaN()) and delete the rest in namespace caf (lines 13-16)
-- delete lines 28 and 29 and replace with avgstrip = -5; 
+- add `avgstrip(std::numeric_limits<float>::signaling_NaN())` and delete the rest in namespace caf (lines 13-16)
+- delete lines 28 and 29 and replace with `avgstrip = -5`; 
 
-going on to the header file (SRSSDClust.h)
+Going on to the header file (SRSSDClust.h)
 - replace every instance of ARing with SSDClust (lines 2,4,5,12,15,16, and 27)
 - add avgstrip as a float value (basically replacing radius) and delete the rest (lines 18-20)
 - can also delete #include "StandardRecord/SRVector3D.h" since that is not being used here
