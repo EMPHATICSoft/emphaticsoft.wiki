@@ -26,16 +26,17 @@ Going into .cxx file (SRSSDClust.cxx)
 - replace every instance of ARing with SSDClust (lines 2,7,11,21, and 26)
 - For simplicity of the demo, we'll only fill average strip for the SSDCluster 
 - add `avgstrip(std::numeric_limits<float>::signaling_NaN())` and delete the rest in namespace caf (lines 13-16)
-- delete lines 28 and 29 and replace with `avgstrip = -5`; 
+- delete lines 28 and 29 and replace with `avgstrip = -5`;  
 
-Going on to the header file (SRSSDClust.h)
+
+Going into .h file (SRSSDClust.h)
 - replace every instance of ARing with SSDClust (lines 2,4,5,12,15,16, and 27)
 - add avgstrip as a float value (basically replacing radius) and delete the rest (lines 18-20)
 - can also delete #include "StandardRecord/SRVector3D.h" since that is not being used here
 
 - make copies of SRARingBranch.cxx and SRARingBranch.h (SRSSDClustBranch.cxx and SRSSDClustBranch.h)
 
-- going into: SRSSDClustBranch.cxx
+Going into: SRSSDClustBranch.cxx
 - replace every instance of ARing with SSDClust  (lines 2,3,7,12,18, and 23)
 - replace narich with nclust (lines 13, and 25)
 - replace arich with clust (line 25)
