@@ -10,3 +10,10 @@ In turn, StandardRecord. The main component of technology utilized from the CAFA
 In order to produce a CAF file one needs to have an input ROOT file that contains at least some fundamental `art` objects; preferably reconstructed objects as we develop more code.
 
 `% art -c cafmaker_job.fcl <input-file> -o <output-file>`
+
+- If you haven't already follow the README instructions located at https://github.com/EMPHATICSoft/emphaticsoft#setting-up to 
+  
+   set up the code for the first time on emphaticgpvm01.fnal.gov
+  
+- Make sure to clone newest version of git repository, and build  
+  
