@@ -20,7 +20,7 @@ In order to produce a CAF file one needs to have an input ROOT file that contain
   
 - Make sure to clone newest version of git repository, and build  
 
--  go to: 'emphaticsoft/StandardRecord/'
+-  go to: `emphaticsoft/StandardRecord/` 
 - make copies of SRARing.cxx  and SRAing.h (Example: SRSSDClust.cxx and SRSSDClust.h)
 
 going into .cxx file (SRSSDClust.cxx)
