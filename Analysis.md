@@ -64,18 +64,18 @@ Going into CAFMaker_module.cc
 - Add RecoBase header file in // emphaticsoft includes section (line 44). Example: add line  #include "RecoBase/SSDCluster.h" 
 -  Going to the producer section (lines 160-208), commenting out the // Get ARing info from ARichReco section (lines 188-199), and replacing with a section that gets the info you need. 
 	- Example:     
-	- // Get SSDClust info from SSDReco/MakeSSDClusters_module.cc
-	-     art::Handle< std::vector <rb::SSDCluster> > clusterv;
-	-     GetByLabelStrict(evt, fParams.SSDClustLabel(), clusterv);
-	-     std::vector<rb::SSDCluster> ssdclusters;
-	-     if(!clusterv.failedToGet()) ssdclusters = *clusterv;
-	- 
-	-     for (unsigned int clusterId = 0; clusterId < ssdclusters.size(); ++ cluster$
-	-       rec.cluster.clust.push_back(SRSSDClust());
-	-       SRSSDClust& srSSDClust = rec.cluster.clust.back();
-	- 
-	-       srSSDClust.avgstrip = ssdclusters[clusterId].AvgStrip();
-	-     } // end for clusterId
+	 `// Get SSDClust info from SSDReco/MakeSSDClusters_module.cc  
+	     art::Handle< std::vector <rb::SSDCluster> > clusterv;
+	     GetByLabelStrict(evt, fParams.SSDClustLabel(), clusterv);
+	     std::vector<rb::SSDCluster> ssdclusters;
+	     if(!clusterv.failedToGet()) ssdclusters = *clusterv;
+	 
+	     for (unsigned int clusterId = 0; clusterId < ssdclusters.size(); ++ cluster$
+	       rec.cluster.clust.push_back(SRSSDClust());
+	       SRSSDClust& srSSDClust = rec.cluster.clust.back();
+	 
+	       srSSDClust.avgstrip = ssdclusters[clusterId].AvgStrip();
+	     } // end for clusterId  `
 
 Going into CAFMaker.fcl
 - add `SSDClustLabel: "ssdclustreco" ` (after line 9)
