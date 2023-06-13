@@ -67,7 +67,6 @@ Going into CAFMaker_module.cc
 
 `   
 
-
 	 // Get SSDClust info from SSDReco/MakeSSDClusters_module.cc  
 	     art::Handle< std::vector <rb::SSDCluster> > clusterv;
 	     GetByLabelStrict(evt, fParams.SSDClustLabel(), clusterv);
