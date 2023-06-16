@@ -9,8 +9,17 @@ There are several packages related to the simulation:
 * `Digitization`: contains the art producers to convert G4 hits to raw digits so that simulation files can be treated like data.  
 * `MCValidation`: a simple analysis module that is intended to validate the output of an art simulation job
 
-To run a simulation job, execute the following:
+# Running the simulation
+
+"Running" the simulation is a multistep process where we:
+1. Generate an incoming beam particle with momenta and positions randomly generated from some probability distribution function (PDF). Currently the code for this lives in `G4EMPH/BeamGen_module.cc` and is configured via `BeamGen.fcl`.
+2. Propagate the beam particle through our spectrometer, including a nuclear target if there is one, tracking and recording positions and energy loss of all particles as they traverse our "active" detectors (eg, silicon strips).  We rely on Geant4 for this, and the code that does this lives in `G4EMPH/G4Gen_module.cc` and is configured via `G4Gen.fcl`.
+3. Convert the energy loss in an active detector to a "digital hit" that looks just like what one sees in real data.  This process is called "digitization", and typically custom code written by the experiment.  Typically each detector requires its own digitization code; currently there exists only digitization for the SSDs in the `Digitization` package.
+
+Steps one and two have been combined into a single job:
 
 ```> art -c g4gen_job.fcl -n 10000```
 
+Note that our current approach is to create simulation files for a single particle type since it is not clear if we need the more complicated approach of mixing particles in our simulation files.
 
+We intend that our simulation files will have "real conditions", that is, mimic the actual conditions (spectrometer configuration, target, hot/dead channels, etc.) of the experiment for a given run and subrun.  Therefore the simulation files are generated with a run and subrun, currently configured in the `g4gen_job.fcl` file.
