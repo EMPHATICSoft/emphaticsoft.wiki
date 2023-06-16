@@ -9,7 +9,7 @@ There are several packages related to the simulation:
 * `Digitization`: contains the art producers to convert G4 hits to raw digits so that simulation files can be treated like data.  
 * `MCValidation`: a simple analysis module that is intended to validate the output of an art simulation job
 
-# Running the simulation
+## Running the simulation
 
 "Running" the simulation is a multistep process where we:
 1. Generate an incoming beam particle with momenta and positions randomly generated from some probability distribution function (PDF). Currently the code for this lives in `G4EMPH/BeamGen_module.cc` and is configured via `BeamGen.fcl`.
@@ -22,4 +22,11 @@ Steps one and two have been combined into a single job:
 
 Note that our current approach is to create simulation files for a single particle type since it is not clear if we need the more complicated approach of mixing particles in our simulation files.
 
-We intend that our simulation files will have "real conditions", that is, mimic the actual conditions (spectrometer configuration, target, hot/dead channels, etc.) of the experiment for a given run and subrun.  Therefore the simulation files are generated with a run and subrun, currently configured in the `g4gen_job.fcl` file.
+We intend that our simulation files will have "real conditions", that is, mimic the actual conditions (spectrometer configuration, target, hot/dead channels, etc.) of the experiment for a given run and subrun.  Again, this will make systematic uncertainty assessment easier down the line.  Therefore the simulation files are generated with a run and subrun number, currently configured in the `g4gen_job.fcl` file.
+
+The next step is to run the digitizer.  If the previous step creates a file named `emphmc_2001_1.root` (remember, you can control the output file name), then:
+
+```> art -c digitization_job.fcl emphmc_2001_1.root```
+
+You may now proceed to run any of our reconstruction, online monitoring, or analysis code on the output file of this last process, just as you would data.  That is, of course, only true if your detector has been fully simulated in the previous steps...
+
