@@ -102,10 +102,11 @@ Going into prod_reco_caf_job.fcl
 - comment out (lines 48-54):
  
 ` stream1:   [ ] `
-` end_paths: [ ] `
-` stream1: [ out1 ]`
-` trigger_paths: [ makecaf ] ` 
-` end_paths:     [ stream1 ] ` 
+
+` end_paths: [ ] `  
+` stream1: [ out1 ]`  
+` trigger_paths: [ makecaf ] `  
+` end_paths:     [ stream1 ] `   
 
 
 
