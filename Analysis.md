@@ -86,7 +86,7 @@ Going into CAFMaker_module.cc
 
 
 Going into CAFMaker.fcl
-- add `SSDClustLabel: "ssdclustreco" ` (after line 9)
+- add `SSDClustLabel: "ssdclusts" ` (after line 9)
 
 Going into CAFMakerParams.h
 - add    `Atom<string> SSDClustLabel    {Name("SSDClustLabel")}; ` (after line 28)
@@ -111,7 +111,7 @@ Going into prod_reco_caf_job.fcl
 
 
 
-- since MakeSSDClusters.fcl has FillTTree set to true, add `physics.producers.ssdclust.FillTTree false` (after line 56) to hardcode an override
+- since MakeSSDClusters.fcl has FillTTree set to true, add `physics.producers.ssdclust.FillTTree: false` (after line 56) to hardcode an override
 - add `physics.producers.ssdclusts.CheckDQ: false` so it doesn't check the Data Quality
 
 ***If using phase 1c data*  **
