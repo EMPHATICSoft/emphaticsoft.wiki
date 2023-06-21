@@ -99,7 +99,18 @@ Going into prod_reco_caf_job.fcl
 - add `Geometry:   @local::standard_geometry` (after line 17)
 - add `ssdclusts: @local::standard_ssdclust ` to producers (after line 41)
 - add ssdclusts to analyzers in line 47 should now be `makecaf:   [ arichreco, ssdclusts, cafmaker ]`
-- comment out lines 48-54
+- comment out:
+ 
+` stream1:   [ ]
+  end_paths: [ ]
+
+
+  stream1: [ out1 ]
+  trigger_paths: [ makecaf ]  
+  end_paths:     [ stream1 ]
+
+`
+ lines 48-54
 - since MakeSSDClusters.fcl has FillTTree set to true, add `physics.producers.ssdclust.FillTTree false` (after line 56) to hardcode an override
 - add `physics.producers.ssdclusts.CheckDQ: false` so it doesn't check the Data Quality
 
