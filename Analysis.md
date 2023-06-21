@@ -112,7 +112,9 @@ Going into prod_reco_caf_job.fcl
 - since MakeSSDClusters.fcl has FillTTree set to true, add `physics.producers.ssdclust.FillTTree false` (after line 56) to hardcode an override
 - add `physics.producers.ssdclusts.CheckDQ: false` so it doesn't check the Data Quality
 
-*If using phase 1c data*
+***If using phase 1c data*  **
+
+
 Go to `emphaticsoft/Geometry/service`
 - change line 5 to `GeoFileName: "gdml/phase1c.gdml" ` in file `Geometry.fcl`
 
