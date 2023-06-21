@@ -46,6 +46,8 @@ Going into StandardRecord.h
 - add: `#include "StandardRecord/SRSSDClustBranch.h"` (after line 15)
 - add  `SRSSDClustBranch cluster;` to public class (after line 32)
 
+Going into StandardRecord.cxx
+-add `cluster()` (after line 8)
 Going into classes_def.xml
 - copy SRAring and SRAringBranch sections and change the names 
 - get rid of `<version ClassVersion="..." checksum=".."/>`  line because build takes care of that
