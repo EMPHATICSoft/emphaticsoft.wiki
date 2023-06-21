@@ -104,6 +104,6 @@ Going into prod_reco_caf_job.fcl
 - add `physics.producers.ssdclusts.CheckDQ: false` so it doesn't check the Data Quality
 
 Go to `emphaticsoft/Geometry/service`
-- change line 5 to `GeoFileName: "gdml/phase1c.gdml" `
+- change line 5 to `GeoFileName: "gdml/phase1c.gdml" ` in file `Geometry.fcl`
 
   
