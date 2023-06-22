@@ -40,11 +40,11 @@ Going into Branch.cxx file (SRSSDClustBranch.cxx)
 - replace `arich` with `clust` (line 25)
 
 Going into StandardRecord.h
-- add: `#include "StandardRecord/SRSSDClustBranch.h"` (after line 15)
-- add  `SRSSDClustBranch cluster;` to public class (after line 32)
+- add: `#include "StandardRecord/SRSSDClustBranch.h"` (after line 15)  
+- add:  `SRSSDClustBranch cluster;` to public class (after line 32)
 
-Going into StandardRecord.cxx
--add `cluster()` (after line 8)
+Going into StandardRecord.cxx  
+- add: `cluster()` (after line 8)
 
 Going into classes_def.xml
 - copy SRAring and SRAringBranch sections and change the names 
@@ -60,58 +60,55 @@ These are all the necessary changes to `emphaticsoft/StandardRecord`
 Go to `emphaticsoft/CAFMaker`
 
 Going into CAFMaker.fcl
-- add `SSDClustLabel: "ssdclusts" ` (after line 9)
+- add: `SSDClustLabel: "ssdclusts" ` (after line 9)
 
 Going into CAFMakerParams.h
-- add    `Atom<string> SSDClustLabel    {Name("SSDClustLabel")}; ` (after line 28)
+- add:    `Atom<string> SSDClustLabel    {Name("SSDClustLabel")}; ` (after line 28)
 
 Going into CMakeLists.txt
 
--Add `RecoBase` to `art_make_library` and `simple_plugin` sections (after lines 20 and 46)  
+- Add: `RecoBase` to `art_make_library` and `simple_plugin` sections (after lines 20 and 46)  
 
--If raw data is needed, add `RawData` to these sections as well
+- If raw data is needed, add `RawData` to these sections as well
 
 Going into CAFMaker_module.cc    
-- Add RecoBase header file in // emphaticsoft includes section (line 44). Example: add line  `#include "RecoBase/SSDCluster.h" `
-- Copy // Get ARing info from ARichReco section (lines 186-189)
-- Paste below (line 190) 
--Replace `ARICHFiller` with `ClusterFiller`
--Replace `arichf` with `clustf`
--Replace `ARingLabel()` with `SSDClustLabel()`
--Add `#include "CAFMaker/SSDClustsFiller.h" ` in // CAF filler includes section (line 51)
+- Add `#include "RecoBase/SSDCluster.h" ` in // emphaticsoft includes section (line 44)
+- Copy // Get ARing info from ARichReco section (lines 186-189)  
+- Paste below (line 190)  
+- Replace `ARICHFiller` with `ClusterFiller`  
+- Replace `arichf` with `clustf`  
+- Replace `ARingLabel()` with `SSDClustLabel()`  
+- Add: `#include "CAFMaker/SSDClustsFiller.h" ` in // CAF filler includes section (line 51)  
 
 Going into prod_reco_caf_job.fcl 
 - add `#include "MakeSSDClusters.fcl" ` (after line 6) 
 - add `ssdclusts: @local::standard_ssdclust ` to producers (after line 41)
-- add ssdclusts to analyzers in line 47 should now be `makecaf:   [ arichreco, ssdclusts, cafmaker ]`
+- add `ssdclusts` to analyzers in line 47. Should now be `makecaf:   [ arichreco, ssdclusts, cafmaker ]`
 - add `physics.producers.ssdclust.FillTTree: false` (after line 56) to hardcode an override
 - add `physics.producers.ssdclusts.CheckDQ: false` so it doesn't check the Data Quality
 
--Copy ARICHFiller.h and ARICHFiller.cxx 
+- Copy ARICHFiller.h and ARICHFiller.cxx 
 
--Go into Filler.h file (ex: SSDClustsFiller.h)
--Replace `ARICHFILLER` with `SSDClustsFILLER` (lines 5,6,25)
--Replace `ARICHFiller` with `SSDClustsFiller` (lines 2,13)
+Going into Filler.h file (ex: SSDClustsFiller.h)  
+-Replace `ARICHFILLER` with `SSDClustsFILLER` (lines 5,6,25)  
+-Replace `ARICHFiller` with `SSDClustsFiller` (lines 2,13)  
 
--Go into Filler.cxx file (ex: ClusterFiller.cxx)
--Replace ARICHFiller with  ClusterFiller (lines 2,14)
--Add #include "CAFMaker/ClusterFiller.h" (after line is 6)
--If raw data is needed, add: #include "RawData/SSDRawDigit.h" (after line 8 )
--Replace `ARing` with `SSDCluster` (line 16,26)
--Replace `arv` with `clusterv` (line 16,18,20,22,27)
--Replace `arings` with `ssdclusters` (line 26,27,29)
--Replace `ringId` with `clusterId` (lines 29, 34)
--Replace `ring` with `cluster` (lines 30,31)
--Replace `arich` with `clust` (line 30,31)
--Replace `SRARing` with `SRSSDClust` (lines 30,31)
--Replace `srARing` with `srSSDClust` (line 31)
--In line 33,  change  `srARing` to `srSSDClust`, `arings` to `ssdclusters`, `ringId` to `clusterId`, and replace `nhit` and `Nhits()` with your variable.
--**Repeat this line for all of the leaves you need to create!!**
+Going into Filler.cxx file (ex: ClusterFiller.cxx)
+- Replace ARICHFiller with  ClusterFiller (lines 2,14)  
+- Add #include "CAFMaker/ClusterFiller.h" (after line is 6)  
+- If raw data is needed, add: #include "RawData/SSDRawDigit.h" (after line 8 )  
+- Replace `ARing` with `SSDCluster` (line 16,26)  
+- Replace `arv` with `clusterv` (line 16,18,20,22,27)  
+- Replace `arings` with `ssdclusters` (line 26,27,29)  
+- Replace `ringId` with `clusterId` (lines 29, 34)  
+- Replace `ring` with `cluster` (lines 30,31)  
+- Replace `arich` with `clust` (line 30,31)  
+- Replace `SRARing` with `SRSSDClust` (lines 30,31)  
+- Replace `srARing` with `srSSDClust` (line 31)  
+- In line 33,  change  `srARing` to `srSSDClust`, `arings` to `ssdclusters`, `ringId` to `clusterId`, and replace `nhit` and `Nhits()` with your variable.  
+**Repeat this line for all of the leaves you need to create!!**
  
-** *If using phase 1c data*  **
+***If using phase 1c data***
 
 Go to `emphaticsoft/Geometry/service`
 - change line 5 to `GeoFileName: "gdml/phase1c.gdml" ` in file Geometry.fcl
-
-
-need to generate MC data to compare to real 
