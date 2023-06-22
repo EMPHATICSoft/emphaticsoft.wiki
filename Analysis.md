@@ -20,17 +20,17 @@ Go to `emphaticsoft/StandardRecord/`
 - make copies of SRARing.cxx , SRARing.h , SRARingBranch.cxx and SRARingBranch.h (Example: SRSSDClust.cxx , SRSSDClust.h , SRSSDClustBranch.cxx and SRSSDClustBranch.h). 
 
 Going into .h file (SRSSDClust.h)
-- replace every instance of ARing with SSDClust (lines 2,4,5,12,15,16, and 27)
+- replace every instance of `ARing` with `SSDClust` (lines 2,4,5,12,15,16, and 27)
 - change the variables in the public class (lines 18-20) and replace with variables you are looking for
 
 Going into .cxx file (SRSSDClust.cxx)
-- replace every instance of ARing with SSDClust (lines 2,7,11,21, and 26)
+- replace every instance of `ARing` with `SSDClust` (lines 2,7,11,21, and 26)
 - For simplicity of the example, we'll only fill average strip for the SSDCluster 
 - add `avgstrip(std::numeric_limits<float>::signaling_NaN())` and delete everything else in `namespace caf` (lines 12-16)
 - delete lines 28 and 29 and replace with `avgstrip = -5`;  
 
 Going into Branch.h file (SRSSDClustBranch.h)
-- replace every instance of SRARing with SRSSDClust  (lines 2,4,5,6,13,16,17,19, and 28) 
+- replace every instance of `SRARing` with `SRSSDClust` (lines 2,4,5,6,13,16,17,19, and 28) 
 - replace `arich` with `clust` (line 19)
 - replace `narich` with `nclust` (line 20)
 
@@ -55,7 +55,7 @@ Go to build directory
 - should get error, the first time, but this is expected, run `ninja` again
 - if you go back to classes_def.xml , you can see that a check sum line was added for SSDClust and SSDCLustBranch
 
-These are all the necessary changes to emphaticsoft/StandardRecord  
+These are all the necessary changes to `emphaticsoft/StandardRecord` 
 
 Go to `emphaticsoft/CAFMaker`
 
@@ -66,17 +66,19 @@ Going into CAFMakerParams.h
 - add    `Atom<string> SSDClustLabel    {Name("SSDClustLabel")}; ` (after line 28)
 
 Going into CMakeLists.txt
-- add `RecoBase` to art_make_library and simple_plugin sections (after lines 20 and 46)
--If raw data is needed, add RawData to these sections as well
+
+-Add `RecoBase` to `art_make_library` and `simple_plugin` sections (after lines 20 and 46)  
+
+-If raw data is needed, add `RawData` to these sections as well
 
 Going into CAFMaker_module.cc    
-- Add RecoBase header file in // emphaticsoft includes section (line 44). Example: add line  #include "RecoBase/SSDCluster.h" 
+- Add RecoBase header file in // emphaticsoft includes section (line 44). Example: add line  `#include "RecoBase/SSDCluster.h" `
 - Copy // Get ARing info from ARichReco section (lines 186-189)
 - Paste below (line 190) 
--Replace ARICHFiller with ClusterFiller
--Replace arichf with clustf
--Replace ARingLabel() SSDClustLabel()
--Add #include "CAFMaker/SSDClustsFiller.h" in // CAF filler includes section (line 51)
+-Replace `ARICHFiller` with `ClusterFiller`
+-Replace `arichf` with `clustf`
+-Replace `ARingLabel()` with `SSDClustLabel()`
+-Add `#include "CAFMaker/SSDClustsFiller.h" ` in // CAF filler includes section (line 51)
 
 Going into prod_reco_caf_job.fcl 
 - add `#include "MakeSSDClusters.fcl" ` (after line 6) 
@@ -88,25 +90,25 @@ Going into prod_reco_caf_job.fcl
 -Copy ARICHFiller.h and ARICHFiller.cxx 
 
 -Go into Filler.h file (ex: SSDClustsFiller.h)
--Change ARICHFILLER to  SSDClustsFILLER (lines 5,6,25)
--Change ARICHFiller to  SSDClustsFiller (lines 2,13)
+-Replace `ARICHFILLER` with `SSDClustsFILLER` (lines 5,6,25)
+-Replace `ARICHFiller` with `SSDClustsFiller` (lines 2,13)
 
 -Go into Filler.cxx file (ex: ClusterFiller.cxx)
--Change ARICHFiller to  ClusterFiller (lines 2,14)
+-Replace ARICHFiller with  ClusterFiller (lines 2,14)
 -Add #include "CAFMaker/ClusterFiller.h" (after line is 6)
 -If raw data is needed, add: #include "RawData/SSDRawDigit.h" (after line 8 )
--Change ARing to SSDCluster (line 16,26)
--Change arv to clusterv (line 16,18,20,22,27)
--Change arings to ssdclusters (line 26,27,29)
--Change ringId to clusterId (lines 29, 34)
--Change ring to cluster (lines 30,31)
--Change arich to clust (line 30,31)
--Change SRARing to SRSSDClust (lines 30,31)
--Change srARing to srSSDClust (line 31)
--In line 33,  change  srARing to srSSDClust, arings to ssdclusters, ringId to clusterId, and replace nhit and Nhits() with your variable.
--Repeat this line for all of the leaves you need to create!!
+-Replace `ARing` with `SSDCluster` (line 16,26)
+-Replace `arv` with `clusterv` (line 16,18,20,22,27)
+-Replace `arings` with `ssdclusters` (line 26,27,29)
+-Replace `ringId` with `clusterId` (lines 29, 34)
+-Replace `ring` with `cluster` (lines 30,31)
+-Replace `arich` with `clust` (line 30,31)
+-Replace `SRARing` with `SRSSDClust` (lines 30,31)
+-Replace `srARing` with `srSSDClust` (line 31)
+-In line 33,  change  `srARing` to `srSSDClust`, `arings` to `ssdclusters`, `ringId` to `clusterId`, and replace `nhit` and `Nhits()` with your variable.
+-**Repeat this line for all of the leaves you need to create!!**
  
-***If using phase 1c data*  **
+** *If using phase 1c data*  **
 
 Go to `emphaticsoft/Geometry/service`
 - change line 5 to `GeoFileName: "gdml/phase1c.gdml" ` in file Geometry.fcl
