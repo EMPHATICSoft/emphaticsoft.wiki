@@ -87,7 +87,7 @@ Going into prod_reco_caf_job.fcl
 - add `physics.producers.ssdclust.FillTTree: false` (after line 56) to hardcode an override
 - add `physics.producers.ssdclusts.CheckDQ: false` so it doesn't check the Data Quality
 
-- Copy ARICHFiller.h and ARICHFiller.cxx 
+- Make copies of ARICHFiller.h and ARICHFiller.cxx 
 
 Going into Filler.h file (ex: SSDClustsFiller.h)  
 -Replace `ARICHFILLER` with `SSDClustsFILLER` (lines 5,6,25)  
