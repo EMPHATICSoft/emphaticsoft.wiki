@@ -4,10 +4,9 @@ Third EMPHATIC data production, for phase1c, runs 2000 +
 
 * pnfs location: coming soon...
 
-* bluearc location: `/emph/data/users/gsdavies/prod3.1/artdaq/<run_batch>/<run_no>/`
+* bluearc location: `/emph/data/users/lackey32/unpack1c/artdaq/<run_no>/`
 
-where <run_batch> = 2000, 2100, 2200
-Filename example: `/emph/data/users/gsdavies/prod3.1/artdaq/2100/2112/emphdata_v03.01_r2112_s1.artdaq.root`
+Filename example: `/emph/data/users/lackey32/unpack1c/artdaq/2323/emphdata_v03.02a_r2323_s22.artdaq.root`
 
 ***
 
