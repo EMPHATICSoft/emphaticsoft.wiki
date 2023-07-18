@@ -10,4 +10,6 @@ You should also join the [EMPHATIC Slack](https://github.com/EMPHATICSoft/emphat
 * How to use [art Services](https://github.com/EMPHATICSoft/emphaticsoft/wiki/Services) (for users of `Geometry`, `ChannelMap`, `DetGeoMap`, `RunHistory`, `art-root-io`, etc.)
 * For details about the simulation, i.e. G4EMPH, see [EMPHATIC Simulation](https://github.com/EMPHATICSoft/emphaticsoft/wiki/Simulation)
 * [EMPHATIC databases](https://github.com/EMPHATICSoft/emphaticsoft/wiki/Databases)
+* How to use the [Event Display](https://github.com/EMPHATICSoft/emphaticsoft/wiki/EventDisplay)
+
 
