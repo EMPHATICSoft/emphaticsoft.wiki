@@ -5,6 +5,7 @@ All things related to the EMPHATIC software ([emphaticsoft](https://github.com/E
 One of the first things you will need to do is get [Computing Access](https://github.com/EMPHATICSoft/emphaticsoft/wiki/Computing-Access). 
 You should also join the [EMPHATIC Slack](https://github.com/EMPHATICSoft/emphaticsoft/wiki/Slack).
 
+* [Data Access](https://github.com/EMPHATICSoft/emphaticsoft/wiki/DataAccess)
 * [EMPHATIC Production](https://github.com/EMPHATICSoft/emphaticsoft/wiki/Production)
 * How to [run on the grid](https://github.com/EMPHATICSoft/emphaticsoft/wiki/RunningOnGrid)
 * How to use [art Services](https://github.com/EMPHATICSoft/emphaticsoft/wiki/Services) (for users of `Geometry`, `ChannelMap`, `DetGeoMap`, `RunHistory`, `art-root-io`, etc.)
