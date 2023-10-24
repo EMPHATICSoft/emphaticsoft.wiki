@@ -1,5 +1,21 @@
 This is the landing page for EMPHATIC Production [more details forthcoming]
 
+## Prod4 (latest)
+
+Fourth EMPHATIC data production (latest)
+
+* pnfs location: coming soon...
+
+* bluearc location: `/emph/data/users/gsdavies/prod4/artdaq/<run_no>/`
+
+Filename example: `/emph/data/users/gsdavies/prod4/artdaq/2323/emphdata_v04.00_r2323_s22.artdaq.root`
+
+SSD-only artdaq files TBC
+
+***
+
+## Prod3.2a
+
 Third EMPHATIC data production, for phase1c, runs 2000 + 
 
 * pnfs location: coming soon...
@@ -12,6 +28,8 @@ SSD-only artdaq files (current unpacking drops many SSD events when merging with
 * bluearc location: `/emph/data/users/lackey32/unpack1c/artdaq-ssdOnly/`
 
 ***
+
+## Prod2
 
 Second EMPHATIC data production represents June 2022: Run 1003 – 1386
 
