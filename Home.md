@@ -12,5 +12,6 @@ You should also join the [EMPHATIC Slack](https://github.com/EMPHATICSoft/emphat
 * For details about the simulation, i.e. G4EMPH, see [EMPHATIC Simulation](https://github.com/EMPHATICSoft/emphaticsoft/wiki/Simulation)
 * [EMPHATIC databases](https://github.com/EMPHATICSoft/emphaticsoft/wiki/Databases)
 * How to use the [Event Display](https://github.com/EMPHATICSoft/emphaticsoft/wiki/EventDisplay)
+* What's a TOF? Is EMPHATIC an acronym? Check out the [Acronyms](https://github.com/EMPHATICSoft/emphaticsoft/wiki/Acronyms) page, and help populate
 
 
