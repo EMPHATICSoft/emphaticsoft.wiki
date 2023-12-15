@@ -5,9 +5,13 @@ Have you sat through a talk or discussion and there was an acronym you had no id
 | Acronym | Definition |  Additional Notes |
 |:------- |:-----------|:----------------- |
 | ADC     | Analog-to-Digital Converter | |
+| ARICH   | Aerogel Ring Imaging CHerenkov | |
+| BACkov  | Beam Aerogel Cherenkov         | |
 | CAF | Common Analysis Files | Files or Format -- it's an open debate... |
 | EMPHATIC | Experiment to Measure the Production of Hadrons At a Testbeam In Chicagoland | |
 | FTBF | Fermilab Test Beam Facility | |
+| RPC  | Resistive Plate Chamber | |
+| SSD  | Silicon Strip Detector | |
 | TDC | Time-to-Digital Converter | A device for recognizing events and providing a digital representation of the time they occurred |
 | TOF | Time-of-flight | |
 
