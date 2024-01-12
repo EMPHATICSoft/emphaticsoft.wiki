@@ -25,7 +25,7 @@ Third EMPHATIC data production, for phase1c, runs 2000 +
 Filename example: `/emph/data/users/lackey32/unpack1c/artdaq/2323/emphdata_v03.02a_r2323_s22.artdaq.root`
 
 SSD-only artdaq files (current unpacking drops many SSD events when merging with the other DAQ systems, these files should have all the SSD events):
-* bluearc location: `/emph/data/users/lackey32/unpack1c/artdaq-ssdOnly/`
+* bluearc location: `/emph/data/users/lackey32/unpack1c/artdaq-ssdOnly/<run-no>/`
 
 ***
 
