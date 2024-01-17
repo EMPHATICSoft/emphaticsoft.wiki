@@ -10,7 +10,7 @@ Have you sat through a talk or discussion and there was an acronym you had no id
 | CAF | Common Analysis Files | Files or Format -- it's an open debate... |
 | EMPHATIC | Experiment to Measure the Production of Hadrons At a Testbeam In Chicagoland | |
 | FTBF | Fermilab Test Beam Facility | |
-| RJ45 | A registered jack (RJ) is a standardized physical network interface, used in ethernet networks |
+| RJ45 | A registered jack code 45 | A standardized physical network interface, used in ethernet networks |
 | RPC  | Resistive Plate Chamber | |
 | RTF | RJ45 Timing Fanout |
 | SSD  | Silicon Strip Detector | |
