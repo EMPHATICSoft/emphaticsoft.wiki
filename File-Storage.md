@@ -1,4 +1,3 @@
-# File Storage Volumes
 EMHATIC has a variety of locations where we can store files. They each have different properties and different recommended uses as described below. Important things to note:
 - There is no "perfect" place that you can use for any kind of file in any circumstance.
 - There is no area of unlimited storage where you can put files and have them last forever. Be judicious about what you keep.
