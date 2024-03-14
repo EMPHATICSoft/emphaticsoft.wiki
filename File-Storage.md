@@ -3,15 +3,22 @@ EMHATIC has a variety of locations where we can store files. They each have diff
 - There is no "perfect" place that you can use for any kind of file in any circumstance.
 - There is no area of unlimited storage where you can put files and have them last forever. Be judicious about what you keep.
 
-## scratch: `/pnfs/emph/scratch/users/$USER`
+## scratch
+
+`/pnfs/emph/scratch/users/$USER`
 
 This area does not have a limited size per se, but files also have a limited lifetime. Typically about 30 days since the last access time. This is where all direct grid output should go. While the file system can be accessed via CephFS (e.g. like a regular disk), this is not performant and is only recommended for small-scale work. The xrootd protocol is more reliable and can be used easily with the pnfs2xrootd command.
 
-## persistent: `/pnfs/emph/persistent/users/$USER`
+## persistent
+
+`/pnfs/emph/persistent/users/$USER`
 
 Persistent is not backed up and is limited in size, but files will never be removed automatically. As of now there is no way to apply formal quotas on this file system area, and it's the primary area for shared files like CAFs, so we ask users to use `/pnfs/persistent` only when it is truly needed (i.e. files that will be used regularly, particularly those taken as input into grid jobs, on a timescale of longer than 30 days). In general `/exp/emph/data/users/$USER` (see below) should be users' first choice for storing files that do not need to be backed up; and the tape-backed storage `/pnfs/emph/users` (see further below) for files that need long-term storage.
 
-## cephFS: `/exp/emph/app/users/$USER` and `/exp/emph/data/users/$USER`
+## cephFS
+
+`/exp/emph/app/users/$USER` and `/exp/emph/data/users/$USER`
+
 This is a much more "normal" disk system than dCache, and will give the best performance when using files interactively. The [Ceph FileSystem](https://docs.ceph.com/en/nautilus/cephfs/) is an upgraded system from the older NFS-based BlueArc. It is not accessible from the grid. 
 - `/exp/emph/app` area is intended for code development
 - `/exp/emph/data` area if for storing short-term data files
@@ -42,8 +49,10 @@ If you have a lot of files, expect this to take a while. Just sit tight, and don
 
 The rsync command computes the whole transfer upfront (`--no-i-r`) and gives you an overall progress fraction `--info=progress2`.
 
-## tape:
+## tape
+
  `/pnfs/emph/users/$USER`
+
 If you want to put files on tape please contact the experts! 
 
 
