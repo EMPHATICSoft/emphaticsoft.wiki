@@ -13,7 +13,7 @@ This area does not have a limited size per se, but files also have a limited lif
 
 `/pnfs/emph/persistent/users/$USER`
 
-Persistent is not backed up and is limited in size, but files will never be removed automatically. As of now there is no way to apply formal quotas on this file system area, and it's the primary area for shared files like CAFs, so we ask users to use `/pnfs/persistent` only when it is truly needed (i.e. files that will be used regularly, particularly those taken as input into grid jobs, on a timescale of longer than 30 days). In general `/exp/emph/data/users/$USER` (see below) should be users' first choice for storing files that do not need to be backed up; and the tape-backed storage `/pnfs/emph/users` (see further below) for files that need long-term storage.
+Persistent is not backed up and is limited in size, but files will never be removed automatically. As of now there is no way to apply formal quotas on this file system area, and it's the primary area for shared files like CAFs, so we ask users to use `/pnfs/persistent` only when it is truly needed (i.e. files that will be used regularly, particularly those taken as input into grid jobs, on a timescale of longer than 30 days). In general `/exp/emph/data/users/$USER` (see below) should be users' first choice for storing files that do not need to be backed up, and the tape-backed storage `/pnfs/emph/users` (see further below) for files that need long-term storage.
 
 ## cephFS
 
@@ -26,7 +26,7 @@ This is a much more "normal" disk system than dCache, and will give the best per
 Additionally, the `app` area is backed up for up to 14 days, with snapshots created once a day; but please commit often to git!
 They are hidden in `.snap` directories within each Ceph directory. Special directories do not appear in the containing directory listing:
 
-`% ls /exp/nova/app/users/$USER/.snap`
+`% ls /exp/emph/app/users/$USER/.snap`
 
 ### migrating from bluearc to ceph
 Starting _March 20th, 2024_, you can **NOT** write new data to the NFS ("BlueArc") data volumes. They will be read-only.
@@ -40,7 +40,7 @@ _start the rsync transfer and leave it going uninterrupted, even if your connect
 
 For migrating from /emph/data to /exp/emph/data:
 ```
-% cd /nova/data/users/${USER}
+% cd /emph/data/users/${USER}
 % rsync -ax --info=progress2 --no-i-r /emph/data/users/${USER}/ /exp/emph/data/users/${USER}/ # sync your /emph/data-located files to ceph
 % if [ $? -eq 0 ]; then touch MOVED; else touch RSYNC_FAILED; fi # tells us you've finished syncing
 ```
