@@ -6,9 +6,9 @@ Fourth EMPHATIC data production (latest)
 
 * pnfs location: coming soon...
 
-* bluearc location: `/emph/data/users/gsdavies/prod4/artdaq/<run_no>/`
+* bluearc location: `/exp/emph/data/production/prod4/artdaq/<run_no>/`
 
-Filename example: `/emph/data/users/gsdavies/prod4/artdaq/2323/emphdata_v04.00_r2323_s22.artdaq.root`
+Filename example: `/exp/emph/data/production/prod4/artdaq/2323/emphdata_v04.00_r2323_s22.artdaq.root`
 
 SSD-only artdaq files TBC
 
@@ -20,12 +20,14 @@ Third EMPHATIC data production, for phase1c, runs 2000 +
 
 * pnfs location: coming soon...
 
-* ceph location: `/exp/emph/data/users/lackey32/unpack1c/artdaq/<run_no>/`
+* ceph location: `/exp/emph/data/production/prod3.2a/artdaq/<run_no>/`
 
-Filename example: `/exp/emph/data/users/lackey32/unpack1c/artdaq/2323/emphdata_v03.02a_r2323_s22.artdaq.root`
+Filename example: `/exp/emph/data/production/prod3.2a/artdaq/2323/emphdata_v03.02a_r2323_s22.artdaq.root`
 
 SSD-only artdaq files (current unpacking drops many SSD events when merging with the other DAQ systems, these files should have all the SSD events):
-* ceph location: `/exp/emph/data/users/lackey32/unpack1c/artdaq-ssdOnly/<run-no>/`
+* ceph location: `/exp/emph/data/production/prod3.2a/artdaq-ssdOnly/<run-no>/`
+
+Filename example: `/exp/emph/data/production/prod3.2a/artdaq-ssdOnly/2723/emphssd_r2723_s1.artdaq.root`
 
 ***
 
@@ -35,8 +37,8 @@ Second EMPHATIC data production represents June 2022: Run 1003 – 1386
 
 * pnfs location: coming soon...
 
-* bluearc location: `/emph/data/users/gsdavies/prod2/artdaq/<run_batch>/<run_no>/`
+* ceph location: `/exp/emph/data/production/prod2/artdaq/<run_batch>/<run_no>/`
 
 where <run_batch> = 400, 500, 600, 1000, 1100, 1200, 1300
-Filename example: `/emph/data/users/gsdavies/prod2/artdaq/1000/1003/emphdata_v02.00_r1003_s1.artdaq.root`
+Filename example: `/exp/emph/data/production/prod2/artdaq/1000/1003/emphdata_v02.00_r1003_s1.artdaq.root`
 
