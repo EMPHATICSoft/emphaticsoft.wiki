@@ -28,5 +28,61 @@ The next step is to run the digitizer.  If the previous step creates a file name
 
 ```> art -c digitization_job.fcl emphmc_2001_1.root```
 
-You may now proceed to run any of our reconstruction, online monitoring, or analysis code on the output file of this last process, just as you would data.  That is, of course, only true if your detector has been fully simulated in the previous steps...
+You may now proceed to run any of our reconstruction, online monitoring, or analysis code on the output file of this last process, just as you would data.  That is, of course, only true if your detector has been fully simulated in the previous steps.
 
+Process for running ART simulation:
+
+--------
+
+Step 1
+
+---------
+Go to 'build/fcl/g4gen_job.fcl' and make changes on firstRun <run number> and firstSubRun <subrun number>
+
+This controls how the run is numbered to differentiate datasets.
+
+--------
+
+Step 2
+
+---------
+
+'art -c g4gen_job.fcl -n 1000'
+
+This will produce the file 'emphmc_r<run number>_s<subrun number>.root' containing the hits based on a GEANT4 simulation with the inputted probability distribution function (PDF). The file contains a pre-selected PDF which can be substituted.
+
+Several text files will also be created logging the steps contained within the command. To obtain the final simulation results, these text files are not necessary.
+
+--------
+
+Step 3
+
+---------
+
+'art -c digitization_job.fcl emphcm<run number>_s<subrun number>.root'
+
+This will produce the file 'emphmc_r<run number>_s<subrun number>dig.root file'. 
+
+--------
+
+Step 4
+
+---------
+
+Go to prod_reco_caf_job.fcl (contained within the "fcl" directory in emphaticsoft) and make physics.producers.cafmaker.GetMCTruth: true
+
+This can remain set to "true" unless otherwise needed for art simulations. Therefore, this step may not be needed once the simulation has already been run once.
+
+--------
+
+Step 4
+
+---------
+
+Return to the directory containing the simulation files.
+
+'art -c prod_reco_caf_job.fcl emphmc_r<run number>_s<subrun number>dig.root.file'
+
+This will produce emphmc_r<run number>_s<subrun number>dig.caf.root
+
+All results of the simulation are contained within the caf file. With this step, the simulation is complete.
