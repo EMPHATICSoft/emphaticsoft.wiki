@@ -37,7 +37,7 @@ Process for running ART simulation:
 Step 1
 
 ---------
-Go to 'build/fcl/g4gen_job.fcl' and make changes on firstRun <run number> and firstSubRun <subrun number>
+Go to ```build/fcl/g4gen_job.fcl``` and make changes on ```firstRun: <run number>``` and ```firstSubRun: <subrun number>```
 
 This controls how the run is numbered to differentiate datasets.
 
@@ -47,7 +47,7 @@ Step 2
 
 ---------
 
-'art -c g4gen_job.fcl -n 1000'
+```art -c g4gen_job.fcl -n 1000```
 
 This will produce the file 'emphmc_r<run number>_s<subrun number>.root' containing the hits based on a GEANT4 simulation with the inputted probability distribution function (PDF). The file contains a pre-selected PDF which can be substituted.
 
@@ -59,9 +59,9 @@ Step 3
 
 ---------
 
-'art -c digitization_job.fcl emphcm<run number>_s<subrun number>.root'
+```art -c digitization_job.fcl emphcm<run number>_s<subrun number>.root```
 
-This will produce the file 'emphmc_r<run number>_s<subrun number>dig.root file'. 
+This will produce the file ```emphmc_r<run number>_s<subrun number>dig.root file```. 
 
 --------
 
@@ -69,7 +69,7 @@ Step 4
 
 ---------
 
-Go to prod_reco_caf_job.fcl (contained within the "fcl" directory in emphaticsoft) and make physics.producers.cafmaker.GetMCTruth: true
+Go to ```prod_reco_caf_job.fcl``` (contained within the "fcl" directory in emphaticsoft) and make ```physics.producers.cafmaker.GetMCTruth: true```
 
 This can remain set to "true" unless otherwise needed for art simulations. Therefore, this step may not be needed once the simulation has already been run once.
 
@@ -81,8 +81,8 @@ Step 4
 
 Return to the directory containing the simulation files.
 
-'art -c prod_reco_caf_job.fcl emphmc_r<run number>_s<subrun number>dig.root.file'
+```art -c prod_reco_caf_job.fcl emphmc_r<run number>_s<subrun number>dig.root.file```
 
-This will produce emphmc_r<run number>_s<subrun number>dig.caf.root
+This will produce ```emphmc_r<run number>_s<subrun number>dig.caf.root```
 
 All results of the simulation are contained within the caf file. With this step, the simulation is complete.
