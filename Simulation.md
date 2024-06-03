@@ -75,7 +75,7 @@ This can remain set to "true" unless otherwise needed for art simulations. There
 
 --------
 
-Step 4
+Step 5
 
 ---------
 
