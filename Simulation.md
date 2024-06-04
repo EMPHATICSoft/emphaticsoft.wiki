@@ -73,6 +73,10 @@ Go to ```prod_reco_caf_job.fcl``` (contained within the "fcl" directory in empha
 
 This can remain set to "true" for art simulations. "false" is reserved for conversion from binary to .caf files.
 
+Within the same directory, go to ```prod_reco_ssdonly_caf_job.fcl``` and make physics.producers.cafmaker.GetMCTruth: false
+
+This can remain set to "false". The line will be commented out for binary to .caf conversions.
+
 --------
 
 Step 5
