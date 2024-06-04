@@ -71,7 +71,7 @@ Step 4
 
 Go to ```prod_reco_caf_job.fcl``` (contained within the "fcl" directory in emphaticsoft) and make ```physics.producers.cafmaker.GetMCTruth: true```
 
-This can remain set to "true" unless otherwise needed for art simulations. Therefore, this step may not be needed once the simulation has already been run once.
+This can remain set to "true" for art simulations. "false" is reserved for conversion from binary to .caf files.
 
 --------
 
