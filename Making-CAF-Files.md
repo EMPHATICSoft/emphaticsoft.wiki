@@ -1,4 +1,4 @@
-
+The following process assumes that emphaticsoft has been initialized up to and including the command ```source /exp/emph/app/users/tbarbera/emphaticsoft/ups/setup_for_development -p```. Information for this process can be found the EMPHATICSoft GitHub page: https://github.com/EMPHATICSoft/emphaticsoft.
 
 --------
 Step 1
