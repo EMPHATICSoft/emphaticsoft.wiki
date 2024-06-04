@@ -59,7 +59,7 @@ Step 3
 
 ---------
 
-```art -c digitization_job.fcl emphcm<run number>_s<subrun number>.root```
+```art -c digitization_job.fcl emphmc<run number>_s<subrun number>.root```
 
 This will produce the file ```emphmc_r<run number>_s<subrun number>dig.root file```. 
 
