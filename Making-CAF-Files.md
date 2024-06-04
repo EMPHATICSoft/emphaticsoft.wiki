@@ -16,7 +16,7 @@ Open ```CAFMaker.fcl``` and make ```GetMCTruth: false``` (if it is true). Save a
 Step 3
 --------
 
-Go to ```prod_reco_ssdonly_caf_job.fcl```  and comment out ```physics.producers.cafmaker.GetMCTruth: false```
+In the same direcory, open ```prod_reco_ssdonly_caf_job.fcl```  and comment out ```physics.producers.cafmaker.GetMCTruth: false```
 
 --------
 Step 4
