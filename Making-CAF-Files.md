@@ -4,7 +4,7 @@
 Step 1
 --------
 
-Go to the /exp/emph/app/users/<username>/build/fcl directory
+Go to the /exp/emph/app/users/<username_for_user>/build/fcl directory
 
 --------
 Step 2
