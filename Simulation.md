@@ -18,7 +18,7 @@ There are several packages related to the simulation:
 
 Steps one and two have been combined into a single job:
 
-```> art -c g4gen_job.fcl -n 10000```
+```> art -c g4gen_job.fcl -n 1000```
 
 Note that our current approach is to create simulation files for a single particle type since it is not clear if we need the more complicated approach of mixing particles in our simulation files.
 
@@ -69,7 +69,7 @@ Step 4
 
 ---------
 
-Go to ```prod_reco_caf_job.fcl``` (contained within the "fcl" directory in emphaticsoft and make ```physics.producers.cafmaker.GetMCTruth: true```
+Go to ```prod_reco_caf_job.fcl``` (contained within the "fcl" directory within the "build" directory and make ```physics.producers.cafmaker.GetMCTruth: true```
 
 This can remain set to "true" for art simulations. "false" is reserved for conversion from binary to .caf files.
 
