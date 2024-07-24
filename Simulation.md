@@ -85,7 +85,7 @@ Step 5
 
 Return to the directory containing the simulation files.
 
-```art -c prod_reco_caf_job.fcl emphmc_r<run number>_s<subrun number>dig.root.file```
+```art -c prod_reco_caf_job.fcl emphmc_r<run number>_s<subrun number>dig.root```
 
 This will produce ```emphmc_r<run number>_s<subrun number>dig.caf.root```
 
