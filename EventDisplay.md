@@ -1,7 +1,7 @@
 # Web-based Event Display
 webDisplay.fcl draws a 3D picture of the detector in your browser that you can rotate in real time.  This should be a good way to debug our algorithms and make impressive pictures of our data.
 
-(Web Display)[/images/webDisplayBetaDemo.png]
+[[images/webDisplayBetaDemo.png | Web Display]]
 
 ## Usage
 1. Log in to an emphaticgpvm with a **special ssh flag**: `ssh -L 3490:localhost:3490 emphaticgpvm03.fnal.gov`
