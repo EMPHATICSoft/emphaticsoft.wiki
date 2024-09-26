@@ -3,8 +3,6 @@ webDisplay.fcl draws a 3D picture of the detector in your browser that you can r
 
 [[images/webDisplayFocusMode.png | New!  Focus mode]]
 
-[[images/webDisplayBetaDemo.png | Web-based event display]]
-
 ## Usage
 1. Log in to an emphaticgpvm with a **special ssh flag**: `ssh -L 3490:localhost:3490 emphaticgpvm03.fnal.gov`
 2. Set up to develop emphaticsoft normally.  You'll forward port 3490 through the SL7 container since you're already on this branch.
@@ -32,8 +30,6 @@ webDisplay.fcl draws a 3D picture of the detector in your browser that you can r
     - Right click and drag to change your viewing position in the plane you're viewing from
     - Scroll to zoom in or out
 
-[[images/webDisplayBeta_crazyParticles.png | Example of multiple MC particles]]
-
 My event display workflow often looks like this:
 - (Re)set camera to X-Z view to see an overview of the spectrometer.
 - See an interesting interaction!  Double click on something near it to focus.
@@ -57,7 +53,7 @@ This version of the web display comes with two minimal-code customization featur
 
 You can color-code any MC track or LineSegment in the event display from your ART reconstruction code.  You can also attach a short text comment that displays when you mouse over that object.
 
-Example: [https://github.com/EMPHATICSoft/emphaticsoft/blob/d023591cf1adc4870ceb020e3da34fe718f9dad9/EventDisplay/WebDisplay/userHighlightInFileExample.fcl]
+Example: [[https://github.com/EMPHATICSoft/emphaticsoft/blob/d023591cf1adc4870ceb020e3da34fe718f9dad9/EventDisplay/WebDisplay/userHighlightInFileExample.fcl]]
 
 - Pick an ART module that will add a new data product and `Assns<PROD, evd::UserHighlight>`
   - If you're reconstructing `rb::LineSegment`s in `NewLineSegProducer_module.cc` for example, then you can highlight problematic `LineSegment`s directly in that module!
@@ -73,19 +69,19 @@ produces<art::Assns<evd::UserHighlight, sim::Particle>>();
 auto highlightCol = std::make_unique<std::vector<evd::UserHighlight>>();
 auto partToHighlight = std::make_unique<art::Assns<evd::UserHighlight, sim::Particle>>();
 ```
-  - Add an `art::PtrMaker<PROD>` and an `art::PtrMaker<evd::UserHighlight>` as done here: [https://github.com/EMPHATICSoft/emphaticsoft/blob/d023591cf1adc4870ceb020e3da34fe718f9dad9/EventDisplay/WebDisplay/UserHighlightExample_module.cc#L80C3-L81C92]
+  - Add an `art::PtrMaker<PROD>` and an `art::PtrMaker<evd::UserHighlight>` as done here: [[https://github.com/EMPHATICSoft/emphaticsoft/blob/d023591cf1adc4870ceb020e3da34fe718f9dad9/EventDisplay/WebDisplay/UserHighlightExample_module.cc#L80C3-L81C92]]
   - When you find an object you want to color-code:
     - Create an `evd::UserHiglight` with a hex code for a color of your choice and text you want to display
-    - Add to an `Assns<PROD, evd:::UserHighlight>` like this: [https://github.com/EMPHATICSoft/emphaticsoft/blob/d023591cf1adc4870ceb020e3da34fe718f9dad9/EventDisplay/WebDisplay/UserHighlightExample_module.cc#L93]
+    - Add to an `Assns<PROD, evd:::UserHighlight>` like this: [[https://github.com/EMPHATICSoft/emphaticsoft/blob/d023591cf1adc4870ceb020e3da34fe718f9dad9/EventDisplay/WebDisplay/UserHighlightExample_module.cc#L93]]
   - At the end of `produce()`, make sure to `put()` your new `std::vector<evd::UserHighlight>` and `art::Assns<PROD, evd::UserHighlight>` into the `art::Event`.
-- If this isn't working, investigate `assnsMap.json` which is created here: [https://github.com/EMPHATICSoft/emphaticsoft/blob/d023591cf1adc4870ceb020e3da34fe718f9dad9/EventDisplay/WebDisplay/WebDisplay_module.cc#L555C16-L555C29]
+- If this isn't working, investigate `assnsMap.json` which is created here: [[https://github.com/EMPHATICSoft/emphaticsoft/blob/d023591cf1adc4870ceb020e3da34fe718f9dad9/EventDisplay/WebDisplay/WebDisplay_module.cc#L555C16-L555C29]]
 
 ### Extra Geometry Volumes
 You can ask the web display to show any `physvol` in the GDML file by just editing `webDisplay.fcl`.  This might be useful for debugging the phase 2 geometry with the event display by adding the horn.
 
 [[images/webDisplayCustomGeometry.png | Web display with ARICH and calorimeter]]
 
-Example: [https://github.com/EMPHATICSoft/emphaticsoft/blob/d023591cf1adc4870ceb020e3da34fe718f9dad9/EventDisplay/WebDisplay/webDisplay_testExtraVolumes.fcl#L24]
+Example: [[https://github.com/EMPHATICSoft/emphaticsoft/blob/d023591cf1adc4870ceb020e3da34fe718f9dad9/EventDisplay/WebDisplay/webDisplay_testExtraVolumes.fcl#L24]]
 
 - You need to fill in `extraGeometryNodes` in `webDisplay.fcl` under the `webDisplay` module's configuration
 - Use the `physvol` names from the GDML file.  You'll know you're using the right name if it ends with `phys`.
@@ -102,14 +98,14 @@ Check out these FHICL files that combine the web-based event display with ART fe
 Instructions to add e.g. `rb::Track` or ARICH "hits" to the web-based event display.
 
 ### Data Format
-- **First**, decide what your data product should look like.  Choose one of the simple shapes at [https://threejs.org/manual/#en/primitives].  Perhaps a `THREE.Line` for a `rb::Track` or a `THREE.Box` for an ARICH "hit".
-- Decide the minimum unit of information you need to draw one of these objects.  Write it as a JSON object with that information.  I like to put the object format in the comments of the WebDisplay code like this: [https://github.com/EMPHATICSoft/emphaticsoft/blob/d023591cf1adc4870ceb020e3da34fe718f9dad9/EventDisplay/WebDisplay/webDisplay_v2.html#L250]
+- **First**, decide what your data product should look like.  Choose one of the simple shapes at [[https://threejs.org/manual/#en/primitives]].  Perhaps a `THREE.Line` for a `rb::Track` or a `THREE.Box` for an ARICH "hit".
+- Decide the minimum unit of information you need to draw one of these objects.  Write it as a JSON object with that information.  I like to put the object format in the comments of the WebDisplay code like this: [[https://github.com/EMPHATICSoft/emphaticsoft/blob/d023591cf1adc4870ceb020e3da34fe718f9dad9/EventDisplay/WebDisplay/webDisplay_v2.html#L250]]
 - Add support for highlighting your data product
-  - Add the .h file for your data product to [https://github.com/EMPHATICSoft/emphaticsoft/blob/d023591cf1adc4870ceb020e3da34fe718f9dad9/EventDisplay/WebDisplay/classes.h]
-  - Add a new `art:Assns<evd::UserHighlight, PROD, void>` and `art::Wrapper<art::Assns<evd::UserHighlight, PROD, void>>` line to [https://github.com/EMPHATICSoft/emphaticsoft/blob/d023591cf1adc4870ceb020e3da34fe718f9dad9/EventDisplay/WebDisplay/classes_def.xml]
+  - Add the .h file for your data product to [[https://github.com/EMPHATICSoft/emphaticsoft/blob/d023591cf1adc4870ceb020e3da34fe718f9dad9/EventDisplay/WebDisplay/classes.h]]
+  - Add a new `art:Assns<evd::UserHighlight, PROD, void>` and `art::Wrapper<art::Assns<evd::UserHighlight, PROD, void>>` line to [[https://github.com/EMPHATICSoft/emphaticsoft/blob/d023591cf1adc4870ceb020e3da34fe718f9dad9/EventDisplay/WebDisplay/classes_def.xml]]
 
 ### c++ side (back end)
-Example: [https://github.com/EMPHATICSoft/emphaticsoft/blob/d023591cf1adc4870ceb020e3da34fe718f9dad9/EventDisplay/WebDisplay/WebDisplay_module.cc#L528]
+Example: [[https://github.com/EMPHATICSoft/emphaticsoft/blob/d023591cf1adc4870ceb020e3da34fe718f9dad9/EventDisplay/WebDisplay/WebDisplay_module.cc#L528]]
 
 - Add code to `EventDisplay/WebDisplay/WebDisplay_module.cc` in the `analyze(const art::Event& e)` function.
 - Call `evdApp.add()` with:
@@ -139,10 +135,10 @@ fetch("someFileName.json").then(function (response) {
 > Make sure to give your THREE.js objects a `THREE.Material`.  Otherwise, they'll be invisible and you'll be confused like me!
 > The `name` parameter of your objects is the text that gets displayed when you mouse over an object
 - Please be sure to set `userData.ProductID` and `userData.key` so that the custom color-coding system works.  Their values should be `prod.Ptr.id` and `prod.Ptr.key` in your JSON file.  These values get inserted automatically by `WebHelper<>` on the c++ side.
-- Call your new function in `EventLoader.requestNewEvent()` like this: [https://github.com/EMPHATICSoft/emphaticsoft/blob/d023591cf1adc4870ceb020e3da34fe718f9dad9/EventDisplay/WebDisplay/webDisplay_v2.html#L343]
+- Call your new function in `EventLoader.requestNewEvent()` like this: [[https://github.com/EMPHATICSoft/emphaticsoft/blob/d023591cf1adc4870ceb020e3da34fe718f9dad9/EventDisplay/WebDisplay/webDisplay_v2.html#L343]]
   - `await` makes sure your new `THREE.Object3D`s are ready before adding them to the `THREE.Scene`.  Just trust me on this one...
   - Pass `nextEventObjects` as the array that your `THREE.Object3D`s will be added to in your new function.  Everything in this array will be checked against the `assnsMap.json` and `add()`ed to the scene later for you.
-- That's it!  Now if you're like me, you'll have some Javascript debugging to do.  [https://threejs.org/manual/en/prerequisites.html] and the Mozilla Developer Network were very helpful when I was learning this stuff!
+- That's it!  Now if you're like me, you'll have some Javascript debugging to do.  [[https://threejs.org/manual/en/prerequisites.html]] and the Mozilla Developer Network were very helpful when I was learning this stuff!
 
 ## Debugging
 The challenge with using a web-based event display is that we now have to debug two different programs in two different languages talking to each other when things go wrong!  I'm going to leave the c++ debugging to you and focus on tools to debug the Javascript side.
