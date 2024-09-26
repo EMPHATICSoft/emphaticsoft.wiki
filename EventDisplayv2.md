@@ -147,7 +147,6 @@ Javascript is an interpretted language like python.  So it might keep running ev
 
 - In Chrome, open the menu at the top right of your web browser window.  It looks like three vertical dots as of September 2024 on Ubuntu 24.  Look for "More Tools" -> "Developer Tools".  I have to scroll down the menu by moving my mouse to the bottom of the window and waiting to see this on some screens.
 - If you click on that button, your web browser will split into two windows.  The one on the right is new.  I'm going to call it the developer window.
-[[ images/chromeDeveloperTools.png | Chrome Developer Tools ]]
 - The developer window has two tabs that I find useful at the top:
   - "Console": where error messages and the Javascript version of `std::cout` go
   - "Network": Summarizes file transfers from c++ to your browser.  I have to click a sideways arrow to see this on some screens.
