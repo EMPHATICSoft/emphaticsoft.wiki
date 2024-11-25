@@ -51,7 +51,7 @@ Step 5
 
 Copy the binary file produced in Step 4 into the 'target' directory in Millepede. Make sure that the name of the binary file in the 'target' directory ends in ".dat"
 
-Create a Millepede-II Steering file with the desired constraints (an example can be copied from '/exp/emph/app/users/tbarbera/MPII/target/art_sim_steering.txt')
+Create a Millepede-II Steering file with the desired constraints (an example can be copied from '/exp/emph/app/users/tbarbera/MPII/target/general_emphatic_steering.txt')
 
 -----
 Step 6
