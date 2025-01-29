@@ -89,6 +89,6 @@ The EMPHATIC DAQ system architecture is illustrated in the attached diagram:
   - Verify the NIC is enabled and assigned an IP address.
 - **No Physical Connection**:
   - Ensure the Ethernet cable is securely connected between the server and the switch.
-  - Use `sudo ethtool eno2` to check the link status (`Link detected: yes`).
+  - Use `ethtool eno2` to check the link status (`Link detected: yes`).
 - **Ping Failures**:
   - Use the `ping` command to verify connectivity. If it fails, check the IP configuration and physical connections.
