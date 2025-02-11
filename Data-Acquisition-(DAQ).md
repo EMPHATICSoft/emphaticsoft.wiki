@@ -22,9 +22,9 @@ Example for accessing **daq-09**:
 ssh -J emdaq@ftbf-mc7-gw01.fnal.gov emdaq@emphatic-daq-09.fnal.gov
 ```
 
-**Kerberos-Based Access Control**: Only users with Kerberos principles listed in the `.k5login` file on the server can access it. Currently, access is limited to **Geoff**, **Teresa**, and **Aayush**. To request access, contact **Teresa** or **Aayush**.
+**Kerberos-Based Access Control**: Only users with Kerberos principles listed in the `.k5login` file on the server can access it. To request access, contact **Teresa** or **Aayush**.
 
-Users can also request root access by opening a **ServiceNow ticket**. Root access is currently held by **Aayush, Teresa, and Andrew.**
+Users can also request root access by opening a **ServiceNow ticket**. 
 
 ---
 ## Network Architecture
@@ -34,19 +34,23 @@ The EMPHATIC DAQ system architecture is illustrated in the attached diagram:
 
 <img width="642" alt="daqArch" src="https://github.com/user-attachments/assets/a14130cb-528f-4415-a1dc-a50c5001056e" />
 
-1. **Gateway Server**:
+1. **Network Firewell (ACL)**:
+   - Direct access to DAQ servers is **prohibited**; all connections must go through a gateway.
+
+2. **Gateway Server**:
    - `ftbf-mc7-gw01.fnal.gov`and `ftbf-mc7-gw02.fnal.gov` acts as the access point for connecting to the DAQ network from external systems.
    - These gateways are shared with **ArCS**
-2. **DAQ Servers**:
+
+3. **DAQ Servers**:
    - Five servers (**daq-05 to daq-09**) connected via a private network on the `192.168.xxx.xxx` subnet.
    - These servers were originally from **uBoone (mid-2018)**.
    - Each server has **two 10Gb network ports:**
      - One port servers as the **public network interface**.
      - The second port is configured for a **private network managed by EMPHATIC**
-3. **Switch**:
+
+4. **Switch**:
    - A central network switch connects all servers, enabling data transmission between them via the private subnet.
-4. **Network Firewell (ACL)**:
-   - Direct access to DAQ servers is **prohibited**; all connections must go through a gateway.
+
 ---
 # Networking
 
