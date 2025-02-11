@@ -12,8 +12,6 @@ To access a DAQ server, use the following SSH command:
 ```bash
 ssh -J emdaq@ftbf-mc7-gw01.fnal.gov emdaq@emphatic-daq-<server-number>.fnal.gov
 ```
-
-
 Replace `<server-number>` with the desired server number (e.g., 05, 06, 07, 08, or 09).
 
 Example for accessing **daq-09**:
