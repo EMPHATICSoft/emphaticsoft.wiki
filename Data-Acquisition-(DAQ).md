@@ -3,11 +3,14 @@
 ## Overview
 The EMPHATIC DAQ (Data Acquisition) system consists of five servers, **daq-05 to daq-09**, designed for efficient data handling and experiment operations. The servers are part of a private DAQ network and can only be accessed remotely through a gateway.
 
+Additionally, the EMPHATIC online computing infrastructure includes storage, cybersecurity measures, and networking configurations managed under Fermilab's security policies. The system runs **AlmaLinux 9**, with maintenance and updates handled by **Scientific Linux System Engineering (SLAM)**.
+
 ---
 
 ## Accessing the DAQ Servers
 
 ### Gateway Access
+The EMPHATIC DAQ system is accessed through two **gateways**: `ftbf-mc7-gw01.fnal.gov` and `ftbf-mc7-gw02.fnal.gov`.
 To access a DAQ server, use the following SSH command:
 ```bash
 ssh -J emdaq@ftbf-mc7-gw01.fnal.gov emdaq@emphatic-daq-<server-number>.fnal.gov
@@ -21,20 +24,47 @@ ssh -J emdaq@ftbf-mc7-gw01.fnal.gov emdaq@emphatic-daq-09.fnal.gov
 
 **Kerberos-Based Access Control**: Only users with Kerberos principles listed in the `.k5login` file on the server can access it. Currently, access is limited to **Geoff**, **Teresa**, and **Aayush**. To request access, contact **Teresa** or **Aayush**.
 
+Users can also request root access by opening a **ServiceNow ticket**. Root access is currently held by **Aayush, Teresa, and Andrew.**
+
 ---
 ## Network Architecture
 
 ### Setup Overview
 The EMPHATIC DAQ system architecture is illustrated in the attached diagram:
 
-<img width="642" alt="daqArch" src="https://github.com/user-attachments/assets/a36adf60-ab43-4941-af12-0fe770f0b8ea" />
+<img width="642" alt="daqArch" src="https://github.com/user-attachments/assets/a14130cb-528f-4415-a1dc-a50c5001056e" />
 
 1. **Gateway Server**:
    - `ftbf-mc7-gw01.fnal.gov`and `ftbf-mc7-gw02.fnal.gov` acts as the access point for connecting to the DAQ network from external systems.
+   - These gateways are shared with **ArCS**
 2. **DAQ Servers**:
    - Five servers (**daq-05 to daq-09**) connected via a private network on the `192.168.xxx.xxx` subnet.
+   - These servers were originally from **uBoone (mid-2018)**.
+   - Each server has **two 10Gb network ports:**
+     - One port servers as the **public network interface**.
+     - The second port is configured for a **private network managed by EMPHATIC**
 3. **Switch**:
    - A central network switch connects all servers, enabling data transmission between them via the private subnet.
+4. **Network Firewell (ACL)**:
+   - Direct access to DAQ servers is **prohibited**; all connections must go through a gateway.
+---
+# Networking
+
+- **Managed network (by Fermilab networking)**
+  - **VLAN 1233** – Fermilab public connections
+    - `131.225.150.192/27`
+  - **VLAN 2018** – FTBF-private – if needed
+
+- **Network monitoring**
+  - [MRTG SiteMap - Fixed Target](https://mrtg-prod.fnal.gov/MRTG-SiteMap/FixedTarget.html)
+  - `s-ftbf-mc7b-1` – EMPHATIC (end of MC7)
+  - `s-ftbf-daq-mc7-1` – Lariat (front of MC7)
+
+- **EMPHATIC managed DAQ network**
+  - 48-port network switch with 10 Gb uplink available
+  - 10 Gb uplink requested for SSD readout
+
+---
 
 ### Data Flow
 - Data from the detectors flows through the DAQ servers via the private subnet.
@@ -50,10 +80,71 @@ The EMPHATIC DAQ system architecture is illustrated in the attached diagram:
 | daq-08  | 131.225.150.208     | 192.168.192.8       | 1 Gbps        |
 | daq-09  | 131.225.150.199     | 192.168.192.9       | 1 Gbps        |
 
+
 **Note**: The 10 Gbps speed on `daq-05` is due to the **10G SFP module** installed in its `eno2` interface and a 10G-capable switch port.
 
+---
+
+## Storage & Data Management
+
+### Shared Storage for Operations:
+
+* **emdaq** group account: **150 GB** space (`/exp/emph/daq/emdaq`).
+* Controlled access via `~emdaq/.k5login`.
+* **Group account for operations**
+  * Home area in **NFS (ceph) space**
+  * Available on **DAQ and gateway servers**
+
+### Local Disk Array:
+
+* `/data` partition: **15TB RAID10** for raw data and log files.
 
 ---
+
+# Operating System and Security
+
+- The DAQ servers run **AlmaLinux 9** with Fermilab context.
+
+- The system is managed by **Scientific Linux System Engineering (SLAM).**
+
+- **Fermilab system administrators ensure the OS meets the Fermilab cybersecurity baseline.**
+
+- **Gateways receive OS patches every ~90 days** by system administrators.  
+  - **Best practice**: Do not run anything on the gateways.
+
+- **OS upgrades on DAQ servers are applied only when EMPHATIC agrees.**
+
+- **ACL (Access Control List) governs network access policies.**
+
+- **SLF7 computers (SSD) may be placed on the public network with an exemption.**
+
+---
+
+## Virtual Network Computing (VNC) Access
+
+To securely access DAQ servers with **VNC**, use the following SSH tunnel:
+
+```bash
+ssh -J emdaq@ftbf-mc7-gw01.fnal.gov emdaq@emphatic-daq-05.fnal.gov -L 9443:localhost:9443
+```
+Then, open a web browser and navigate to:
+```bash
+https://localhost:9443
+```
+VNC sessions are managed using websockify (noVNC). To check VNC status:
+```bash
+systemctl status vncserver@\:1.service
+```
+To restart a VNC session:
+```bash
+systemctl restart vncserver@\:1.service
+```
+Configuration and logs are stored in *~emdaq/.vnc*.
+
+**ICEWM preferences go in `~emdaq/.icewm/preferences`**
+
+---
+
 ### Useful Definitions
 
 - **NIC (Network Interface Card)**: A hardware component that allows a device to connect to a network.
@@ -90,3 +181,17 @@ The EMPHATIC DAQ system architecture is illustrated in the attached diagram:
   - Use `ethtool eno2` to check the link status (`Link detected: yes`).
 - **Ping Failures**:
   - Use the `ping` command to verify connectivity. If it fails, check the IP configuration and physical connections.
+
+---
+## ServiceNow Ticket Requests
+
+For administrative changes, submit a ServiceNow ticket:
+
+- **Configure 2nd network interface**: `RITM2339363`
+- **Enable VNC on daq-05**: `RITM2338548`
+- **Setup DAQ firewall**: `RITM2336400`
+- **Install Linux servers at FTBF MC7**: `RITM2295943`
+
+For further assistance, contact **Teresa** or **Aayush**.
+
+
