@@ -1,4 +1,7 @@
 This is the landing page for EMPHATIC Production [more details forthcoming]
+## Prod5: v05.00
+Likely multiple versions. 
+- v05.00 will be the first iteration to unpack phase1b and phase1c including TRB3RawDigit class.
 
 ## Prod4 (latest)
 
