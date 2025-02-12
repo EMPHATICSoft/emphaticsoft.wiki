@@ -2,6 +2,7 @@ This is the landing page for EMPHATIC Production [more details forthcoming]
 ## Prod5: v05.00
 Likely multiple versions. 
 - v05.00 will be the first iteration to unpack phase1b and phase1c including TRB3RawDigit class.
+- ceph location: `/exp/emph/data/production/prod5/artdaq/<run_no>/`
 
 ## Prod4 (latest)
 
@@ -9,7 +10,7 @@ Fourth EMPHATIC data production (latest)
 
 * pnfs location: coming soon...
 
-* bluearc location: `/exp/emph/data/production/prod4/artdaq/<run_no>/`
+* ceph location: `/exp/emph/data/production/prod4/artdaq/<run_no>/`
 
 Filename example: `/exp/emph/data/production/prod4/artdaq/2323/emphdata_v04.00_r2323_s22.artdaq.root`
 
