@@ -129,7 +129,7 @@ The EMPHATIC DAQ system architecture is illustrated in the attached diagram:
 To securely access DAQ servers with **VNC**, use the following SSH tunnel:
 
 ```bash
-ssh -J emdaq@ftbf-mc7-gw01.fnal.gov emdaq@emphatic-daq-05.fnal.gov -L 9443:localhost:9443
+ssh -J emdaq@ftbf-mc7-gw01.fnal.gov emdaq@emphatic-daq-05.fnal.gov -L 9443:localhost:443
 ```
 Then, open a web browser and navigate to:
 ```bash
