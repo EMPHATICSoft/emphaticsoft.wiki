@@ -8,7 +8,7 @@ webDisplay.fcl draws a 3D picture of the detector in your browser that you can r
 2. Set up to develop emphaticsoft normally.  You'll forward port 3490 through the SL7 container since you're already on this branch.
 3. Find a file you want to read.  It must have **SSD LineSegments** from the MakeSSDClusters module since that's all the event display shows.
 4. Start the "web server" ART job: `art -c webDisplay.fcl <yourFile.root>`
-5. Open a web browser **on your desktop**.  Type into the URL bar: `localhost:3490`
+5. Open a web browser **on your desktop**.  **Use Chrome, not Safari, on OS X**.  MC particles are easier to see in Chrome than Firefox.  Type into the URL bar: `localhost:3490`
 6. The browser make take a few seconds to load the first event.  Then you should see a black screen with teal lines and some blue and red shapes:
   - Teal lines are SSD LineSegments
   - Red shapes are the magnet and the target
