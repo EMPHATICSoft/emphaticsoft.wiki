@@ -85,7 +85,7 @@ The Mille object should be either deleted or go out of scope after the last proc
 Writing a steering file
 ---------
 
-The next few sections focuse on using pede, which is a standalone program that performs the fits and determines the global parameters for a given set of measurements. The inputs are unformatted binary data files (_mille_ files) and formatted text files, which supply steering information (the steering file) and information about initial values and global parameters. Binary files and text files can be combined in the steering file. 
+The next few sections focus on using pede, which is a standalone program that performs the fits and determines the global parameters for a given set of measurements. The inputs are unformatted binary data files (_mille_ files) and formatted text files, which supply steering information (the steering file) and information about initial values and global parameters. Binary files and text files can be combined in the steering file. 
 
 A steering file is a text file that contains information for the pede program execution, which includes parameter details and constraints. The details can be found in the manual.
 
@@ -101,7 +101,7 @@ Pleas refer to the **Pede** section of the MILLEPEDE-II page.
 Reading the output file
 ---------
 
-Once _pede_ completes successfully, a results file called `millepede.res` is written. The columns are as follows:
+Once _pede_ completes successfully, the results are written in a file called `millepede.res`. The columns are as follows:
 
 ```
 Parameter label
