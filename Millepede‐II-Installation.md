@@ -77,7 +77,7 @@ void end();
 void kill();
 ```
 
-Once `mille` is called for all measured data points in a local-fit object, the function `end` must be called in order to write the record. The buffer content is written to the output file with the record. In order to not use the data for the local-fit object, the function `kill` can be used. The buffer content is reset and the data from previous mille calls are removed. Special data, which involved additional floating-point and integer data, can be added to the local-fit object with the function `special`. Where `nSpecial` is the number of special data, `floatings` is an array of float data, and `integers` is an array of integer data. These arrays are the same size (`nSpecial`). Special data are apparently not used in MP2 at the moment.
+Once `mille` is called for all measured data points in a local-fit object, the function `end` must be called in order to write the record. The buffer content is written to the output file with the record. In order to not use the data for the local-fit object, the function `kill` can be used. The buffer content is reset and the data from previous `mille` calls are removed. Special data, which involved additional floating-point and integer data, can be added to the local-fit object with the function `special`. Where `nSpecial` is the number of special data, `floatings` is an array of float data, and `integers` is an array of integer data. These arrays are the same size (`nSpecial`). Special data are apparently not used in MP2 at the moment.
 
 The Mille object should be either deleted or go out of scope after the last processed record in order to close the output file. 
 
