@@ -59,10 +59,10 @@ The user has to provide the following data for each single measurement:
 
 ```
 NLC : The number of local parameters
-derLc (NLC) Array of local derivatives: derivatives with respect to the local parameters
+derLc (NLC): Array of local derivatives: derivatives with respect to the local parameters
 NGL : The number of global parameters
-derGl (NGL) Array of global derivatives: derivatives with respect to the global parameters
-label (NGL) Array of unique parameter labels 
+derGl (NGL): Array of global derivatives: derivatives with respect to the global parameters
+label (NGL): Array of unique parameter labels 
 rMeas : residual of the measurement (measured value - predicted value)
 sigma : Error of the measurement
 ```
