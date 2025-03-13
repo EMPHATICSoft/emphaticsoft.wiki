@@ -16,7 +16,7 @@ Building MP2 externally
 
 ```./pede -t```
 
-More information can be found here: https://www.desy.de/~kleinwrt/MP2/doc/html/index.html 
+More information can be found here: https://www.desy.de/~kleinwrt/MP2/doc/html/index.html. 
 
 In order to get MP2 to work with my binary files, I had to change the buffer size in Mille.h in line 70:
 
