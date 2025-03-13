@@ -89,9 +89,7 @@ The next few sections focuse on using pede, which is a standalone program that p
 
 A steering file is a text file that contains information for the pede program execution, which includes parameter details and constraints. The details can be found in the manual.
 
-Let’s instead look at an example: `/exp...`
-
-This can be used with example binary file `example.bin`, which was created from a 120 GeV/c flat beam profile and processed through the reconstruction chain. 
+As an example, please refer to `steering_example.txt` in `/exp/emph/app/users/rchirco/example`, where the details are in the comments. This can be used with example binary file `example.bin`, found in the same directory, which was created from a 120 GeV/c flat beam profile and processed through the reconstruction chain. 
 
 ---------
 Running MP2 (pede)
@@ -114,9 +112,7 @@ Error on the correction if using inversion or diagonalization methods
 Global correlation
 ```
 
-The file `millepede.res` can be used for a repeated _pede_ job by including it in a steering file. Multiple iterations of pede will update the second column (i.e. the alignment parameters) with successive corrections. 
-
-An example...
+Please refer to `millepede.res` in `/exp/emph/app/users/rchirco/example`. This can be used for a repeated _pede_ job by including it in a steering file (in the same section as the binary file). Multiple iterations of pede will update the second column (i.e. the alignment parameters) with successive corrections. 
 
 
 
