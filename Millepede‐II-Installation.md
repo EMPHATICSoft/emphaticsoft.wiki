@@ -58,12 +58,12 @@ It takes at least one argument, which determines the name of the output file. Tw
 The user has to provide the following data for each single measurement:
 
 ```
-n_lc : The number of local parameters
-Der_lc (n_lc) Array of local derivatives: derivatives with respect to the local parameters
-n_gl : The number of global parameters
-Der_gl (n_gl) Array of global derivatives: derivatives with respect to the global parameters
-Label (n_gl) Array of unique parameter labels 
-z : residual of the measurement (measured value - predicted value)
+NLC : The number of local parameters
+derLc (NLC) Array of local derivatives: derivatives with respect to the local parameters
+NGL : The number of global parameters
+derGl (NGL) Array of global derivatives: derivatives with respect to the global parameters
+label (NGL) Array of unique parameter labels 
+rMeas : residual of the measurement (measured value - predicted value)
 sigma : Error of the measurement
 ```
 
@@ -84,6 +84,39 @@ The Mille object should be either deleted or go out of scope after the last proc
 ---------
 Writing a steering file
 ---------
+
+The next few sections focuse on using pede, which is a standalone program that performs the fits and determines the global parameters for a given set of measurements. The inputs are unformatted binary data files (_mille_ files) and formatted text files, which supply steering information (the steering file) and information about initial values and global parameters. Binary files and text files can be combined in the steering file. 
+
+A steering file is a text file that contains information for the pede program execution, which includes parameter details and constraints. The details can be found in the manual.
+
+Let’s instead look at an example: `/exp...`
+
+This can be used with example binary file `example.bin`, which was created from a 120 GeV/c flat beam profile and processed through the reconstruction chain. 
+
+---------
+Running MP2 (pede)
+---------
+
+Pleas refer to the **Pede** section of the MILLEPEDE-II page. 
+
+---------
+Reading the output file
+---------
+
+Once _pede_ completes successfully, a results file called `millepede.res` is written. The columns are as follows:
+
+```
+Parameter label
+Fitted parameter value (initial value + correction)
+Pre-sigma (default is zero)
+Correction
+Error on the correction if using inversion or diagonalization methods
+Global correlation
+```
+
+The file `millepede.res` can be used for a repeated _pede_ job by including it in a steering file. Multiple iterations of pede will update the second column (i.e. the alignment parameters) with successive corrections. 
+
+An example...
 
 
 
