@@ -1,8 +1,13 @@
+The following process assumes that Millepede-II has already been installed in a separate directory. For instructions on installing Millepede, as well as a short tutorial, view the following Wiki pages:
+
+https://github.com/EMPHATICSoft/emphaticsoft/wiki/MILLEPEDE%E2%80%90II
+
+https://github.com/EMPHATICSoft/emphaticsoft/wiki/Millepede%E2%80%90II-Installation
+
 -----
 Step 1
 -----
-The following files should be copied into a directory containing the CAF file:
-
+The following files should be copied into a new directory:
 `
 /exp/emph/app/users/tbarbera/art_simulations/artsim_attempt1/extract_caf_data
 /exp/emph/app/users/tbarbera/art_simulations/artsim_attempt1/organize_caf_data
@@ -11,6 +16,9 @@ The following files should be copied into a directory containing the CAF file:
 /exp/emph/app/users/tbarbera/MPII/GBL/gblemph/gblnum.py
 /exp/emph/app/users/tbarbera/MPII/GBL/gblemph/gblfit_helix.py
 `
+These files are also located in the [GitHub Repository](https://github.com/EMPHATICSoft/GBL_and_MillepedeII) for GBL files.
+
+The CAF file should also be copied into this directory. For information on creating a CAF file, view the wiki page on [Creating a CAF file](https://github.com/EMPHATICSoft/emphaticsoft/wiki/Making-CAF-Files).
 
 -----
 Step 2
