@@ -19,7 +19,7 @@ Replace `<server-number>` with the desired server number (e.g., 05, 06, 07, 08, 
 
 Example for accessing **daq-09**:
 ```bash
-ssh -J emdaq@ftbf-mc7-gw01.fnal.gov emdaq@emphatic-daq-09.fnal.gov
+ssh -J emdaq@ftbf-mc7-gw01.fnal.gov emdaq@emphatic-daq-05.fnal.gov
 ```
 
 **Kerberos-Based Access Control**: Only users with Kerberos principles listed in the `.k5login` file on the server can access it. To request access, contact **Teresa** or **Aayush**.
