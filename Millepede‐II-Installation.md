@@ -6,7 +6,7 @@ Building MP2 externally
 
 1. In the same directory as EMPHATICSoft, build MP2 like so:
 
-```git clone --depth 1 --branch V04-17-05 \ https://gitlab.desy.de/claus.kleinwort/millepede-ii.git target```
+```git clone --depth 1 --branch V04-17-05 https://gitlab.desy.de/claus.kleinwort/millepede-ii.git target```
 
 2. Create Pede executable (in target directory):
 
