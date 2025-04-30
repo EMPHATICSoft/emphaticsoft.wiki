@@ -5,7 +5,7 @@ computer@user:/home\$sudo apt install krb5-user
 
 Step 1) 
 
-computer@user:/home\$wget -O /etc/krb5.conf [URL](https://web.stanford.edu/dept/its/support/kerberos/dist/krb5.conf)
+computer@user:/home\$wget -O /etc/krb5.conf (https://web.stanford.edu/dept/its/support/kerberos/dist/krb5.conf)
 
 Step 2) 
 
