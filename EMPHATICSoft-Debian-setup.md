@@ -1,5 +1,5 @@
 These are the general copy and paste instructions if you are using Debian or Ubuntu as opposed to WSL or Mac (Note, home is represented as a tilde in the terminal).
-## One Time Setup 
+### First Time Build
 Step 0)  
 
 computer@user:/home\$sudo apt install krb5-user
@@ -16,3 +16,30 @@ computer@user:/home\$ssh -Y username@emphaticgpvm0X.fnal.gov
 
 Step 3) 
 
+
+
+Step 4) 
+
+
+
+Step 5) 
+
+
+Step 6) 
+
+
+Step 7)
+
+
+
+Step 8) 
+
+
+
+Step 9) 
+
+
+
+Step 10) 
+
+### Recurring Initialization
