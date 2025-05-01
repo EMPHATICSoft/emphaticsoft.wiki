@@ -13,7 +13,7 @@ Step 2)
 computer@user:/home\$kinit username@FNAL.GOV
 
 
-computer@user:/home\$ssh -Y -k username@emphaticgpvm0X.fnal.gov
+computer@user:/home\$ssh -K -Y username@emphaticgpvm0X.fnal.gov
 
 Step 3) 
 
