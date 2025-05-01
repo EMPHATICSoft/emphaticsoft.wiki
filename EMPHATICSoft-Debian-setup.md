@@ -20,21 +20,21 @@ Current shell:[username@emphaticgpvm0X]$
 
 3.1:git clone https://github.com/EmphaticSoft/emphaticsoft
 
-4.1:source /exp/emph/app/users/[username]/<directory-you-chose>/emphaticsoft/setup/setup_emphatic.sh
+4.1:source /exp/emph/app/users/[username]/customdir/emphaticsoft/setup/setup_emphatic.sh
 
 4.2:sl7-emph
 
-4.3:cd /exp/emph/app/users/[username]/<directory-you-chose>/
+current shell:Apptainer>
 
-4.4:
+4.3:cd /exp/emph/app/users/[username]/customdir
 
-5.1:cd /exp/emph/app/users/[username]/<directory-you-chose>/build
+4.4:mkdir /exp/emph/app/users/[username]/customdir/build
 
-5.2:source /exp/emph/app/users/[username]/<directory-you-chose>/emphaticsoft/ups/setup_for_development 
+5.1:cd /exp/emph/app/users/[username]/customdir/build
 
-6.1: 
+5.2:source /exp/emph/app/users/[username]/customdir/emphaticsoft/ups/setup_for_development -p
 
-6.2:
+6.1: buildtool --generator=ninja
 
 ### Reenter Apptainer Mode
 
