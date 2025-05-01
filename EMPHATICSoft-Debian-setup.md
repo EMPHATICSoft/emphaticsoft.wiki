@@ -1,4 +1,4 @@
-These are the general copy and paste instructions if you are using Debian or Ubuntu as opposed to WSL or Mac (Note, home is represented as a tilde in the terminal).
+These are the general copy and paste instructions if you are using Debian or Ubuntu as opposed to WSL or Mac (Note, sh:[user@computer]directory/subdirectory/etc refers to the current working shell and directory])
 ### First Time Build
 Step 0)  
 
@@ -10,12 +10,15 @@ computer@user:/home\$wget -O /etc/krb5.conf https://web.stanford.edu/dept/its/su
 
 Step 2) 
 
+sh: 
+
 computer@user:/home\$kinit username@FNAL.GOV
 
 
 computer@user:/home\$ssh -K -Y username@emphaticgpvm0X.fnal.gov
 
 Step 3) 
+sh: 
 
 [username@emphaticgpvm0X]$ -p /exp/emph/app/users/[username]
 
