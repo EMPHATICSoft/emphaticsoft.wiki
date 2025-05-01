@@ -40,6 +40,7 @@ Step 5)
 Step 6) 
 
 cd /exp/emph/app/users/[username]/<directory-you-chose>/build
+
 source /exp/emph/app/users/[username]/<directory-you-chose>/emphaticsoft/ups/setup_for_development -p
 
 Note: You must run this "source" command within the build directory
@@ -56,11 +57,11 @@ computer@user:/home\$ssh -Y username@emphaticgpvm0X.fnal.gov
 
 Step 1) 
 
-[username@emphaticgpvm0X]$source /exp/emph/app/users/[username]/<directory-you-chose>/emphaticsoft/setup/setup_emphatic.sh
+[username@emphaticgpvm0X]$source /exp/emph/app/users/[username]/customdirectory/emphaticsoft/setup/setup_emphatic.sh
 
 [username@emphaticgpvm0X]$sl7-emph
 
-[username@emphaticgpvm0X]$cd /exp/emph/app/users/[username]/<directory-you-chose>/
+[username@emphaticgpvm0X]$cd /exp/emph/app/users/[username]/customdirectory/
 
 
 2) 
