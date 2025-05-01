@@ -6,7 +6,6 @@ Current shell:computer@user:/home\$
 
 0.0:sudo apt install krb5-user
 
-
 0.1:wget -O /etc/krb5.conf https://web.stanford.edu/dept/its/support/kerberos/dist/krb5.conf
 
 1.1:kinit username@FNAL.GOV
@@ -17,15 +16,17 @@ Current shell:[username@emphaticgpvm0X]$
 
 2.1:mkdir -p /exp/emph/app/users/[username]
 
-2.2:cd /exp/emph/app/users/[username]
+2.2:cd /exp/emph/app/users/[username]/customdir
 
 3.1:git clone https://github.com/EmphaticSoft/emphaticsoft
 
-4.1:
+4.1:source /exp/emph/app/users/[username]/<directory-you-chose>/emphaticsoft/setup/setup_emphatic.sh
 
-4.2:
+4.2:sl7-emph
 
-4.3:
+4.3:cd /exp/emph/app/users/[username]/<directory-you-chose>/
+
+4.4:
 
 5.1:cd /exp/emph/app/users/[username]/<directory-you-chose>/build
 
