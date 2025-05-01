@@ -12,7 +12,6 @@ Step 2)
 
 computer@user:/home\$kinit username@FNAL.GOV
 
-computer@user:/home\$klist
 
 computer@user:/home\$ssh -Y username@emphaticgpvm0X.fnal.gov
 
