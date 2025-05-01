@@ -36,7 +36,7 @@ Current shell:[username@emphaticgpvm0X]$
 
 6.2:
 
-### Recurring Initialization
+### Reenter Apptainer Mode
 
 0.0: computer@user:/home\$kinit username@FNAL.GOV
 
