@@ -10,17 +10,18 @@ computer@user:/home\$wget -O /etc/krb5.conf https://web.stanford.edu/dept/its/su
 
 Step 2) 
 
-computer@user:/home\$kinit username@FNAL.GOV
+[]$kinit username@FNAL.GOV
 computer@user:/home\$klist
 computer@user:/home\$ssh -Y username@emphaticgpvm0X.fnal.gov
 
 Step 3) 
 
-
+[username@emphaticgpvm0X]$ -p /exp/emph/app/users/[username]
+computer@user:/home\$cd /exp/emph/app/users/[username]
 
 Step 4) 
 
-
+git clone https://github.com/EmphaticSoft/emphaticsoft
 
 Step 5) 
 
