@@ -1,50 +1,39 @@
-These are the general copy and paste instructions if you are using Debian or Ubuntu as opposed to WSL or Mac (Note, sh:[user@computer]directory/subdirectory/etc refers to the current working shell and directory])
+These are the general copy and paste instructions if you are using Debian or Ubuntu as opposed to WSL or Mac (Note, sh:[user@computer]directory/subdirectory/etc$ refers to the current working shell and directory])
 ### First Time Build
-Step 0)  
 
-computer@user:/home\$sudo apt install krb5-user
+ 
+Current shell:computer@user:/home\$
 
-Step 1) 
-
-computer@user:/home\$wget -O /etc/krb5.conf https://web.stanford.edu/dept/its/support/kerberos/dist/krb5.conf
-
-Step 2) 
-
-sh: 
-
-computer@user:/home\$kinit username@FNAL.GOV
+0.0:sudo apt install krb5-user
 
 
-computer@user:/home\$ssh -K -Y username@emphaticgpvm0X.fnal.gov
+0.1:wget -O /etc/krb5.conf https://web.stanford.edu/dept/its/support/kerberos/dist/krb5.conf
 
-Step 3) 
-sh: 
+1.1:kinit username@FNAL.GOV
 
-[username@emphaticgpvm0X]$ -p /exp/emph/app/users/[username]
+1.1:ssh -K -Y username@emphaticgpvm0X.fnal.gov
 
-[username@emphaticgpvm0X]$cd /exp/emph/app/users/[username]
+Current shell:[username@emphaticgpvm0X]$
 
-Step 4) 
+2.1:mkdir -p /exp/emph/app/users/[username]
 
-[username@emphaticgpvm0X]$git clone https://github.com/EmphaticSoft/emphaticsoft
+2.2:cd /exp/emph/app/users/[username]
 
-Step 5) 
+3.1:git clone https://github.com/EmphaticSoft/emphaticsoft
 
-[username@emphaticgpvm0X]$
+4.1:
 
-[username@emphaticgpvm0X]$
+4.2:
 
-[username@emphaticgpvm0X]$
+4.3:
 
+5.1:cd /exp/emph/app/users/[username]/<directory-you-chose>/build
 
-Step 6) 
+5.2:source /exp/emph/app/users/[username]/<directory-you-chose>/emphaticsoft/ups/setup_for_development 
 
-cd /exp/emph/app/users/[username]/<directory-you-chose>/build
+6.1: 
 
-source /exp/emph/app/users/[username]/<directory-you-chose>/emphaticsoft/ups/setup_for_development -p
-
-Note: You must run this "source" command within the build directory
-
+6.2:
 ### Recurring Initialization
 
 Step 0) 
