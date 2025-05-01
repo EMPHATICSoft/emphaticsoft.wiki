@@ -39,13 +39,13 @@ Note: You must run this "source" command within the build directory
 
 ### Recurring Initialization
 
-0) 
+Step 0) 
 
 computer@user:/home\$kinit username@FNAL.GOV
 computer@user:/home\$klist
 computer@user:/home\$ssh -Y username@emphaticgpvm0X.fnal.gov
 
-1) 
+Step 1) 
 
 [username@emphaticgpvm0X]$source /exp/emph/app/users/[username]/<directory-you-chose>/emphaticsoft/setup/setup_emphatic.sh
 [username@emphaticgpvm0X]$sl7-emph
@@ -53,4 +53,5 @@ computer@user:/home\$ssh -Y username@emphaticgpvm0X.fnal.gov
 
 
 2) 
+
 
