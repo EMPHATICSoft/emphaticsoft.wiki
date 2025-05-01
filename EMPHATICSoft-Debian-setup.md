@@ -10,37 +10,47 @@ computer@user:/home\$wget -O /etc/krb5.conf https://web.stanford.edu/dept/its/su
 
 Step 2) 
 
-[]$kinit username@FNAL.GOV
+computer@user:/home\$kinit username@FNAL.GOV
 computer@user:/home\$klist
 computer@user:/home\$ssh -Y username@emphaticgpvm0X.fnal.gov
 
 Step 3) 
 
 [username@emphaticgpvm0X]$ -p /exp/emph/app/users/[username]
-computer@user:/home\$cd /exp/emph/app/users/[username]
+[username@emphaticgpvm0X]$cd /exp/emph/app/users/[username]
 
 Step 4) 
 
-git clone https://github.com/EmphaticSoft/emphaticsoft
+[username@emphaticgpvm0X]$git clone https://github.com/EmphaticSoft/emphaticsoft
 
 Step 5) 
+
+[username@emphaticgpvm0X]$
+[username@emphaticgpvm0X]$
+[username@emphaticgpvm0X]$
 
 
 Step 6) 
 
+cd /exp/emph/app/users/[username]/<directory-you-chose>/build
+source /exp/emph/app/users/[username]/<directory-you-chose>/emphaticsoft/ups/setup_for_development -p
 
-Step 7)
-
-
-
-Step 8) 
-
-
-
-Step 9) 
-
-
-
-Step 10) 
+Note: You must run this "source" command within the build directory
 
 ### Recurring Initialization
+
+0) 
+
+computer@user:/home\$kinit username@FNAL.GOV
+computer@user:/home\$klist
+computer@user:/home\$ssh -Y username@emphaticgpvm0X.fnal.gov
+
+1) 
+
+[username@emphaticgpvm0X]$source /exp/emph/app/users/[username]/<directory-you-chose>/emphaticsoft/setup/setup_emphatic.sh
+[username@emphaticgpvm0X]$sl7-emph
+[username@emphaticgpvm0X]$cd /exp/emph/app/users/[username]/<directory-you-chose>/
+
+
+2) 
+
