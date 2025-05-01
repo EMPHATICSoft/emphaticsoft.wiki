@@ -35,25 +35,14 @@ Current shell:[username@emphaticgpvm0X]$
 6.1: 
 
 6.2:
+
 ### Recurring Initialization
 
-Step 0) 
-
-computer@user:/home\$kinit username@FNAL.GOV
-
-computer@user:/home\$klist
-
-computer@user:/home\$ssh -Y username@emphaticgpvm0X.fnal.gov
-
-Step 1) 
-
-[username@emphaticgpvm0X]$source /exp/emph/app/users/[username]/customdirectory/emphaticsoft/setup/setup_emphatic.sh
-
-[username@emphaticgpvm0X]$sl7-emph
-
-[username@emphaticgpvm0X]$cd /exp/emph/app/users/[username]/customdirectory/
+0.0: computer@user:/home\$kinit username@FNAL.GOV
 
 
-2) 
+0.1:computer@user:/home\$ssh -Y username@emphaticgpvm0X.fnal.gov
 
+1.1:[username@emphaticgpvm0X]$source /exp/emph/app/users/[username]/customdirectory/emphaticsoft/setup/setup_emphatic.sh
 
+1.2:[username@emphaticgpvm0X]$sl7-emph
