@@ -38,11 +38,14 @@ current shell:Apptainer>
 
 ### Reenter Apptainer Mode
 
-0.0: computer@user:/home\$kinit username@FNAL.GOV
+Current Shell:computer@user:/home\$
 
+0.0:kinit username@FNAL.GOV
 
-0.1:computer@user:/home\$ssh -Y username@emphaticgpvm0X.fnal.gov
+0.1:ssh -Y username@emphaticgpvm0X.fnal.gov
 
-1.1:[username@emphaticgpvm0X]$source /exp/emph/app/users/[username]/customdirectory/emphaticsoft/setup/setup_emphatic.sh
+Current Shell:[username@emphaticgpvm0X]$
 
-1.2:[username@emphaticgpvm0X]$sl7-emph
+1.1:source /exp/emph/app/users/[username]/customdirectory/emphaticsoft/setup/setup_emphatic.sh
+
+1.2:sl7-emph
