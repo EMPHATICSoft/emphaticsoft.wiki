@@ -1,4 +1,4 @@
-These are the general copy and paste instructions if you are using Debian or Ubuntu as opposed to WSL or Mac (Note, sh:[user@computer]directory/subdirectory/etc$ refers to the current working shell and directory])
+These are the general copy and paste instructions if you are using Debian or Ubuntu as your primary operating system as opposed to WSL or Mac.
 ### First Time Build
 
  
