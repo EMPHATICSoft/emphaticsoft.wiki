@@ -14,7 +14,7 @@ Current shell:computer@user:/home\$
 
 Current shell:[username@emphaticgpvm0X]$
 
-2.1:mkdir -p /exp/emph/app/users/[username]
+2.1:mkdir -p /exp/emph/app/users/[username] && mkdir /exp/emph/app/users/[username]/customdir
 
 2.2:cd /exp/emph/app/users/[username]/customdir
 
