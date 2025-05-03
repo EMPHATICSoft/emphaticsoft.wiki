@@ -46,6 +46,6 @@ Current Shell:computer@user:/home\$
 
 Current Shell:[username@emphaticgpvm0X]$
 
-1.1:source /exp/emph/app/users/[username]/customdirectory/emphaticsoft/setup/setup_emphatic.sh
+1.1:source /exp/emph/app/users/[username]/customdir/emphaticsoft/setup/setup_emphatic.sh
 
 1.2:sl7-emph
