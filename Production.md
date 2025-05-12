@@ -1,4 +1,10 @@
 This is the landing page for EMPHATIC Production [more details forthcoming]
+## Prod5: v05.01
+- TRB3RawDigit class version changed. Needed another version for unpacking!
+- Phase 1c as defined by emphprod v00.01
+- ceph location: `/exp/emph/data/production/prod5.01/artdaq/<run_no>/`
+- Filename example: `/exp/emph/data/production/prod5.01/artdaq/2408/emphdata_v05.01_r2408_s0016.artdaq.root`
+
 ## Prod5: v05.00
 Likely multiple versions. 
 - v05.00 will be the first iteration to unpack phase1b and phase1c including TRB3RawDigit class.
