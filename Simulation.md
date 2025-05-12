@@ -69,7 +69,7 @@ Step 4
 
 ---------
 
-```art -c makearichcluster_job.fcl emphmc<run number>_s<subrun number>.root```
+```art -c makearichcluster_job.fcl emphmc<run number>_s<subrun number>dig.root```
 
 This will produce the file ```emphmc_r<run number>_s<subrun number>dig.arichcluster.root file```. 
 
