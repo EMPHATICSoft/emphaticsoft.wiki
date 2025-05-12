@@ -69,6 +69,16 @@ Step 4
 
 ---------
 
+```art -c makearichcluster_job.fcl emphmc<run number>_s<subrun number>.root```
+
+This will produce the file ```emphmc_r<run number>_s<subrun number>dig.arichcluster.root file```. 
+
+--------
+
+Step 5
+
+---------
+
 Go to ```prod_reco_caf_job.fcl``` (contained within the "fcl" directory within the "build" directory and make ```physics.producers.cafmaker.GetMCTruth: true```
 
 This can remain set to "true" for art simulations. "false" is reserved for conversion from binary to .caf files.
