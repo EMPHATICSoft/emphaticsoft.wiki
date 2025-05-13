@@ -14,47 +14,26 @@ Unpacking refers to converting raw binary data collected from the DAQ system int
 
 First, create a directory to store the unpacked data
 ```bash
-mkdir prod5.01 in /exp/emph/data/production
+mkdir prod5.01 #in /exp/emph/data/production
 cd prod5.01 
 mkdir artdaq
 ```
 Next, create a directory and clone the EMPHATIC software:
 ```bash
-mkdir prod5.01 in your working directory like /exp/emph/app/users/abhattar
+mkdir prod5.01 #in your working directory like /exp/emph/app/users/abhattar
 cd prod5.01
 git clone https://github.com/EMPHATICSoft/emphaticsoft.git 
 git clone https://github.com/EMPHATICSoft/emphprod
 ```
-Inside the **artdaq** directory:
-```bash
-cd artdaq
-git fetch --tags
-git checkout v05.01
-```
-Optional checks: 
-```bash
-git branch
-git tag
-```
----
 
-## Build EMPHATIC software
-```bash
-cd build
-buildtool --generator=ninja
-```
+Follow standard process to build the EMPHATIC software
+
 ---
 
 ## Copy the Submission Script
-Create a new directory **prod** in your working directory and copy the pre-configured local submission script:
-```bash
-cp /exp/emph/app/users/gsdavis/prod5/prod/artdaq_submit_local_prod5.sh .
-```
+Create a new directory **prod** in your working directory and copy the pre-configured local submission script from ```bash emphprod/scripts/artdaq_submit_local_prod5.sh ```
 
-Modify the script as needed
--Log file path
--directory path and more 
--Need to come back on this
+Some things are hard-coded, like directory path so you need to make changes there as needed. 
 
 ---
 
