@@ -12,7 +12,7 @@ There are several packages related to the simulation:
 ## Running the simulation
 
 "Running" the simulation is a multistep process where we:
-1. Generate an incoming beam particle with momenta and positions randomly generated from some probability distribution function (PDF). Currently the code for this lives in `G4EMPH/BeamGen_module.cc` and is configured via `BeamGen.fcl`.
+1. Generate an incoming beam particle with momenta and positions randomly generated from some probability distribution function (PDF). Currently the code for this lives in `G4EMPH/BeamGen_module.cc` and is configured via `BeamGen.fcl`. (Note: units of BeamGen.fcl are cm and GeV.)
 2. Propagate the beam particle through our spectrometer, including a nuclear target if there is one, tracking and recording positions and energy loss of all particles as they traverse our "active" detectors (eg, silicon strips).  We rely on Geant4 for this, and the code that does this lives in `G4EMPH/G4Gen_module.cc` and is configured via `G4Gen.fcl`.
 3. Convert the energy loss in an active detector to a "digital hit" that looks just like what one sees in real data.  This process is called "digitization", and typically custom code written by the experiment.  Typically each detector requires its own digitization code; currently there exists only digitization for the SSDs in the `Digitization` package.
 
