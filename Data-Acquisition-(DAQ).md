@@ -87,6 +87,9 @@ The EMPHATIC DAQ system architecture is illustrated in the attached diagram:
 
 **Note**: The 10 Gbps speed on `daq-05` is due to the **10G SFP module** installed in its `eno2` interface and a 10G-capable switch port.
 
+**Note**: emphatic-daq-08 no longer available. Removed from the rack on July 29th 2025.
+
+
 ---
 
 ## Storage & Data Management
