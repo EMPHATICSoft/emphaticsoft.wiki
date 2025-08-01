@@ -233,6 +233,7 @@ For administrative changes, submit a ServiceNow ticket:
 - **Enable VNC on daq-05**: `RITM2338548`
 - **Setup DAQ firewall**: `RITM2336400`
 - **Install Linux servers at FTBF MC7**: `RITM2295943`
+- **New group users and VNCs**: RITM2530288
 
 For further assistance, contact **Teresa** or **Aayush**.
 
