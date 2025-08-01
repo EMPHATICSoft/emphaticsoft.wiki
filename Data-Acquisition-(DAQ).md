@@ -149,7 +149,7 @@ ssh -J emdaqdev@ftbf-mc7-gw01.fnal.gov emdaqdev@emphatic-daq-07.fnal.gov -L 9445
 
 Then, open a web browser and navigate to:
 ```bash
-https://localhost:9443
+https://localhost:944{3,4,5}
 ```
 VNC sessions are managed using websockify (noVNC). To check VNC status:
 ```bash
