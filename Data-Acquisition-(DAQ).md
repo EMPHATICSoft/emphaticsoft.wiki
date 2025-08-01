@@ -150,6 +150,28 @@ To restart a VNC session:
 ```bash
 systemctl restart vncserver@\:1.service
 ```
+
+To start/stop a VNC session:
+```bash
+systemctl start/stop vncserver@\:1.service
+```
+
+### Assigned VNC ports and users
+
+Users and ports are assigned in `/etc/tigervnc/vncserver.users`:
+
+| Server | User  | Port | 
+|--------|-------|------|
+| daq-05 | emdaq |  5901  |
+| daq-05 | emdaqdev | 5902 |
+| daq-05 | emexp | 5903 |
+| daq-06 | emdaqdev | 5904 |
+| daq-06 | emexp | 5905 |
+| daq-07 | emdaqdev | 5906 |
+| daq-07 | emexp | 5907 |
+| daq-08 | emdaqdev | 5908 |
+| daq-09 | emexp | 5909 |
+
 Configuration and logs are stored in *~emdaq/.vnc*.
 
 **ICEWM preferences go in `~emdaq/.icewm/preferences`**
