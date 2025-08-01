@@ -169,7 +169,7 @@ Users and ports are assigned in `/etc/tigervnc/vncserver.users`:
 | daq-06 | emexp | 5905 |
 | daq-07 | emdaqdev | 5906 |
 | daq-07 | emexp | 5907 |
-| daq-08 | emdaqdev | 5908 |
+| daq-09 | emdaqdev | 5908 |
 | daq-09 | emexp | 5909 |
 
 Configuration and logs are stored in *~emdaq/.vnc*.
