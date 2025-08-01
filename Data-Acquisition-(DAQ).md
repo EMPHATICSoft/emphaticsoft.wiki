@@ -1,7 +1,7 @@
 # Documentation for EMPHATIC DAQ Servers
 
 ## Overview
-The EMPHATIC DAQ (Data Acquisition) system consists of five servers, **daq-05 to daq-09**, designed for efficient data handling and experiment operations. The servers are part of a private DAQ network and can only be accessed remotely through a gateway.
+The EMPHATIC DAQ (Data Acquisition) system consists of four servers, **emphatic-daq-0{5,6,7,9}**, designed for efficient data handling and experiment operations. The servers are part of a private DAQ network and can only be accessed remotely through a gateway.
 
 Additionally, the EMPHATIC online computing infrastructure includes storage, cybersecurity measures, and networking configurations managed under Fermilab's security policies. The system runs **AlmaLinux 9**, with maintenance and updates handled by **Scientific Linux System Engineering (SLAM)**.
 
@@ -15,12 +15,14 @@ To access a DAQ server, use the following SSH command:
 ```bash
 ssh -J emdaq@ftbf-mc7-gw01.fnal.gov emdaq@emphatic-daq-<server-number>.fnal.gov
 ```
-Replace `<server-number>` with the desired server number (e.g., 05, 06, 07, 08, or 09).
+Replace `<server-number>` with the desired server number (e.g., 05, 06, 07, or 09).
 
 Example for accessing **daq-05**:
 ```bash
 ssh -J emdaq@ftbf-mc7-gw01.fnal.gov emdaq@emphatic-daq-05.fnal.gov
 ```
+
+In addition to our main group account `emdaq`, we also have additional group users for DAQ development and testing (`emdaqdev` and `emexp`).
 
 **Kerberos-Based Access Control**: Only users with Kerberos principles listed in the `.k5login` file on the server can access it. To request access, contact **Teresa** or **Aayush**.
 
@@ -42,11 +44,13 @@ The EMPHATIC DAQ system architecture is illustrated in the attached diagram:
    - These gateways are shared with **ArCS**
 
 3. **DAQ Servers**:
-   - Five servers (**daq-05 to daq-09**) connected via a private network on the `192.168.xxx.xxx` subnet.
+   - Four servers (**daq-05, daq-06, daq-07, daq-09**) connected via a private network on the `192.168.xxx.xxx` subnet.
    - These servers were originally from **uBoone (mid-2018)**.
    - Each server has **two 10Gb network ports:**
      - One port servers as the **public network interface**.
      - The second port is configured for a **private network managed by EMPHATIC**
+
+**Note**: emphatic-daq-08 was removed from the rack on July 29th 2025.
 
 4. **Switch**:
    - A central network switch connects all servers, enabling data transmission between them via the private subnet.
