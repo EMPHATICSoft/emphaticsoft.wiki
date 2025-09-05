@@ -5,15 +5,19 @@ This is the landing page for EMPHATIC Production [more details forthcoming]
 - ceph location: `/exp/emph/data/production/prod5.01/artdaq/<run_no>/`
 - Filename example: `/exp/emph/data/production/prod5.01/artdaq/2408/emphdata_v05.01_r2408_s0016.artdaq.root`
 
+SSD-only files:
+- artdaqs: `/exp/emph/data/production/prod5.01/artdaq-ssdOnly/{phase1b,phase1c}/<run_no>/`
+- CAFs: `/exp/emph/data/production/prod5.01/caf-ssdOnly/{phase1b,phase1c}/<run_no>/`
+
 ## Prod5: v05.00
 Likely multiple versions. 
 - v05.00 will be the first iteration to unpack phase1b and phase1c including TRB3RawDigit class.
 - ceph location: `/exp/emph/data/production/prod5/artdaq/<run_no>/`
 
 Filename example: `/exp/emph/data/production/prod5/artdaq/1011/emphdata_v05.00_r1011_s8.artdaq.root`
-## Prod4 (latest)
+## Prod4
 
-Fourth EMPHATIC data production (latest)
+Fourth EMPHATIC data production
 
 * pnfs location: coming soon...
 
