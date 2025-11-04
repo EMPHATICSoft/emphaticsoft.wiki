@@ -31,7 +31,7 @@ uname -r
 ```
 Make sure this matches the version shown in the error path. If yes, you’re definitely missing the driver for this kernel.
 
-## 3) Install build prerequisites for this kernel
+## 3) Install build prerequisites for this kernel [THIS STEP IS NOT ALWAYS NEEDED]
 (As root; AlmaLinux 9)
 ```bash
 dnf install -y kernel-devel-$(uname -r) kernel-headers-$(uname -r) gcc make dkms elfutils-libelf-devel
