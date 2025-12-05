@@ -2,6 +2,7 @@ This is the landing page for EMPHATIC Production [more details forthcoming]
 ## Prod6: v06.00.00
 - e26 software upgrade
 - time sync unpacking
+- sync-fix artdaq ceph location: `/exp/emph/data/production/prod6/sync/<run_no>/`
 
 ## Prod5: v05.01
 - TRB3RawDigit class version changed. Needed another version for unpacking!
