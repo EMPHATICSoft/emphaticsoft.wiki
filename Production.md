@@ -8,6 +8,7 @@ This is the landing page for EMPHATIC Production [more details forthcoming]
 ### MC -- v06.01.00
 - artdaq (g4 + digitization): `/exp/emph/data/production/prod6/mc/gen`
 - CAFs: `/exp/emph/data/production/prod6/mc/caf`
+   - https://github.com/EMPHATICSoft/emphprod/blob/main/emphproduction/scripts/prod_reco_caf_prod6.01_job.fcl
 
 ## Prod5: v05.01
 - TRB3RawDigit class version changed. Needed another version for unpacking!
