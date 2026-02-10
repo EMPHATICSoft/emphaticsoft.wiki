@@ -12,6 +12,9 @@
 5. From the VNC, open Chromium and type 192.168.192.150 
 6. For credentials, refer to [7507](https://dbweb1.fnal.gov:8443/ECL/emphatic/E/show?e=7507)
 
+<img width="1500" height="514" alt="Screenshot 2026-02-10 at 12 26 57" src="https://github.com/user-attachments/assets/5e532c5b-93dd-4357-8d45-3a3ba13db0ea" />
+
+
 ## Ramp up instructions:
 - Channels can be ramped up via ssh
 - Login to emphatic-daq-09: `ssh -J emexp@ftbf-mc7-gw01.fnal.gov emexp@emphatic-daq-09.fnal.gov
