@@ -14,7 +14,7 @@ This is the landing page for EMPHATIC Production [more details forthcoming]
 - Replaced flat track storage with vertex-based architecture
 
 ### Data 
--- time sync CAFS: /exp/emph/data/users/abhattar/prod07.00.00/
+- time sync CAFS: /exp/emph/data/users/abhattar/prod07.00.00/
 
 ## Prod6: v06.00.00
 - e26 software upgrade
