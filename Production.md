@@ -1,4 +1,21 @@
 This is the landing page for EMPHATIC Production [more details forthcoming]
+
+## Prod7: v07.01.00
+
+**Bugfixes:**
+- Fixed ARICH info not being written to CAFs
+- Various errata corrections
+
+## Prod7: v07.00.00
+
+**Major CAF Structure Changes**
+- Vertex reconstruction implementation 
+- CAF structure reorganized: tracks now organized within vertices (beam + secondary)
+- Replaced flat track storage with vertex-based architecture
+
+### Data 
+-- time sync CAFS: /exp/emph/data/users/abhattar/prod07.00.00/
+
 ## Prod6: v06.00.00
 - e26 software upgrade
 - time sync unpacking
