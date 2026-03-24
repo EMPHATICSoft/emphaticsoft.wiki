@@ -14,4 +14,10 @@ You should also join the [EMPHATIC Slack](https://github.com/EMPHATICSoft/emphat
 * How to use the [Event Display](https://github.com/EMPHATICSoft/emphaticsoft/wiki/EventDisplay)
 * What's a TOF? Is EMPHATIC an acronym? Check out the [Acronyms](https://github.com/EMPHATICSoft/emphaticsoft/wiki/Acronyms) page, and help populate
 
+## Developer reference
+
+* [Architecture](https://github.com/EMPHATICSoft/emphaticsoft/wiki/Architecture) — data-flow overview and design choices
+* [Packages](https://github.com/EMPHATICSoft/emphaticsoft/wiki/Packages) — full package inventory, services table, utility libraries
+* [Unit Tests](https://github.com/EMPHATICSoft/emphaticsoft/wiki/Unit-Tests) — Boost.Test unit tests for pure-C++ algorithm layers
+
 
