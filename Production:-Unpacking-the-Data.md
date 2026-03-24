@@ -1,120 +1,129 @@
-# EMPHATIC Data Unpacking Guide 
+# Unpacking the Data
 
-This guide explains how to **unpack raw data** for the EMPHATIC experiment using the `artdaq_submit_local_prod5.sh` script.
+Unpacking converts raw binary DAQ output into ROOT files with structured detector
+information, ready for hit reconstruction and analysis.
 
----
+## Full-system unpacking (artdaq)
 
-## What is Unpacking?
+### Directory setup
 
-Unpacking refers to converting raw binary data collected from the DAQ system into ROOT files with structured detector information. This enables downstream processing like hit reconstruction and analysis.
+Create the output directory in the production data area:
 
----
-
-## Directory Setup
-
-First, create a directory to store the unpacked data
 ```bash
-mkdir prod5.01 #in /exp/emph/data/production
-cd prod5.01 
+# In /exp/emph/data/production:
+mkdir prod5.01
+cd prod5.01
 mkdir artdaq
 ```
-Next, create a directory and clone the EMPHATIC software:
+
+Create a working directory, clone the software, and build:
+
 ```bash
-mkdir prod5.01 #in your working directory like /exp/emph/app/users/abhattar
+# In your working directory (e.g. /exp/emph/app/users/<username>):
+mkdir prod5.01
 cd prod5.01
-git clone https://github.com/EMPHATICSoft/emphaticsoft.git 
+git clone https://github.com/EMPHATICSoft/emphaticsoft.git
 git clone https://github.com/EMPHATICSoft/emphprod
 ```
 
-Follow standard process to build the EMPHATIC software
+Follow the standard build process ([Computing Access](Computing-Access) → build).
 
----
+### Run the submission script
 
-## Copy the Submission Script
-Create a new directory **prod** in your working directory and copy the pre-configured local submission script from ```bash emphprod/scripts/artdaq_submit_local_prod5.sh ```
+Copy the pre-configured local submission script from `emphprod/scripts/` into a
+`prod/` subdirectory of your working directory:
 
-Some things are hard-coded, like directory path so you need to make changes there as needed. 
+```bash
+cp emphprod/scripts/artdaq_submit_local_prod5.sh prod/
+```
 
----
+> **Note:** Several directory paths are hard-coded in the script — update them for
+> your environment before running.
 
-## Launch the Unpacking Job
-Run in background with nohup:
+Launch in the background:
 
 ```bash
 nohup ./artdaq_submit_local_prod5.sh > outputLogs.txt 2>&1 &
 ```
-Monitor output:
+
+Monitor progress:
+
 ```bash
 tail -f outputLogs.txt
-```
-Check if the job is running:
-```bash 
 ps aux | grep <your-username>
 ```
 
-Edit and update the Production wiki with appropritate info: 
-https://github.com/EMPHATICSoft/emphaticsoft/wiki/Production#prod5-v0501
+## SSD-only unpacking
 
----
+Raw SSD data is written per FER (Front End Readout board). Every subrun produces
+multiple files that must be merged before unpacking into art format.
 
-## Unpacking and processing SSD-only data
+> **Phase 1a note:** Ignore any references to splitting — all subruns for phase 1a
+> went into a single file per FER.
 
-The raw SSD data is written our per FER (Front End Readout board); every subrun will have multiple files that need to be merged together before they can be unpacked into the artdaq format. (Ignore any references in the code to splitting unless you're handling phase1a data, where all subruns went into a single file for each FER.)
+### 1. Merge raw SSD FER files
 
-### Merging raw SSD FER files
+Update the scripts in
+[SSD_FERMerger](https://github.com/EMPHATICSoft/emphaticsoft/tree/main/SSD_FERMerger):
 
-1. Update the scripts in [SSD_FERMerger](https://github.com/EMPHATICSoft/emphaticsoft/tree/main/SSD_FERMerger).
-   * Update `MERGER_INPUT_DIR` in [SSD_FERMerger/setup.sh](https://github.com/EMPHATICSoft/emphaticsoft/blob/main/SSD_FERMerger/setup.sh) to point to the raw data location (eg. `/exp/emph/data/raw/Mar2023/SSD/`).
-   * Check that the merging script, [SSD_FERMerger/Merger.cc](https://github.com/EMPHATICSoft/emphaticsoft/blob/main/SSD_FERMerger/Merger.cc), has all the FERs used in the phase pushed back to the `stationNames` vector. (phase1b goes up to fer3Name, 1c up to fer4Name)
-1. Get a list of run numbers to merge.
-   ```
-   ls /exp/emph/data/raw/June2022/SSD/OtsData/RawDataSaver0FER0*|awk -F/ '{print $9}' |awk -F_ '{print substr($2,4)}'|sort -V |uniq > runNumbers.txt
-   ```
-1. Merge the FER files.
-   ```
-   mkdir Merged
-   cd Merged
-   for run in $(cat runNumbers.txt); do Merger $run; done
-   ```
+- Set `MERGER_INPUT_DIR` in `SSD_FERMerger/setup.sh` to the raw data location
+  (e.g. `/exp/emph/data/raw/Mar2023/SSD/`).
+- Check that `SSD_FERMerger/Merger.cc` has all FERs for the phase pushed onto the
+  `stationNames` vector (phase 1b → up to `fer3Name`; phase 1c → up to `fer4Name`).
 
-### Unpacking merged SSD files
+Get a list of run numbers:
 
-1. Make a new run list (not all merges will have been successful).
-   ```
-   ls Merged/Run* | awk -F/ '{print $2}' | awk -F_ '{print substr($1,4)}' | sort -V|uniq > runNumbers.txt
-   ```
-2. Make run directories for output.
-   ```
-   mkdir artdaq-ssdOnly
-   for run in $(cat runNumbers.txt); mkdir artdaq-ssdOnly/$run; done
-   ```
-3. Unpack raw files.
-   ```
-   for run in $(cat runNumbers.txt);
-   do
-      cd <full-path-to>/artdaq-ssdOnly/${run}
-      for file in $(ls <full-path-to>/Merged/Run${run}*)
-      do
-         art -c ssd2rawdigit_job.fcl $file
-      done
-      rm ssd2root*.root
-   done
-   ```
+```bash
+ls /exp/emph/data/raw/<run-period>/SSD/OtsData/RawDataSaver0FER0* \
+  | awk -F/ '{print $9}' \
+  | awk -F_ '{print substr($2,4)}' \
+  | sort -V | uniq > runNumbers.txt
+```
 
-### Make SSD-only CAFs
-1. Make run directories for output as above.
-   ```
-   mkdir caf-ssdOnly
-   for run in $(cat runNumbers.txt); mkdir caf-ssdOnly/$run; done
-   ```
-1. Run CAFMaker
-   ```
-   for run in $(ls artdaq-ssdOnly)
-   do
-      cd <full-path-to>/caf-ssdOnly/${run}
-      for file in $(ls <full-path-to>/ardaq-ssdOnly/${run}/*)
-      do
-         art -c prod_reco_ssdonly_caf_job.fcl $file
-      done
-   done
-   ```
+Merge:
+
+```bash
+mkdir Merged
+cd Merged
+for run in $(cat runNumbers.txt); do Merger $run; done
+```
+
+### 2. Unpack merged SSD files
+
+Regenerate the run list (not all merges will have succeeded):
+
+```bash
+ls Merged/Run* \
+  | awk -F/ '{print $2}' \
+  | awk -F_ '{print substr($1,4)}' \
+  | sort -V | uniq > runNumbers.txt
+```
+
+Create output directories and unpack:
+
+```bash
+mkdir artdaq-ssdOnly
+for run in $(cat runNumbers.txt); do mkdir artdaq-ssdOnly/$run; done
+
+for run in $(cat runNumbers.txt); do
+  cd <full-path-to>/artdaq-ssdOnly/${run}
+  for file in $(ls <full-path-to>/Merged/Run${run}*); do
+    art -c ssd2rawdigit_job.fcl $file
+  done
+  rm ssd2root*.root
+done
+```
+
+### 3. Make SSD-only CAFs
+
+```bash
+mkdir caf-ssdOnly
+for run in $(cat runNumbers.txt); do mkdir caf-ssdOnly/$run; done
+
+for run in $(ls artdaq-ssdOnly); do
+  cd <full-path-to>/caf-ssdOnly/${run}
+  for file in $(ls <full-path-to>/artdaq-ssdOnly/${run}/*); do
+    art -c prod_reco_ssdonly_caf_job.fcl $file
+  done
+done
+```
