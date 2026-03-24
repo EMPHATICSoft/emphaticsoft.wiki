@@ -21,3 +21,11 @@ an EMPHATIC project account:
 5. Enter your _Institution Name_, then click **Submit**.
 
 You will receive an email confirming access to EMPHATIC computing resources.
+
+## Connecting to the GPVMs
+
+Once you have access, see the relevant setup guide for your OS:
+
+- **Linux (native)** — [Linux SSH Setup](Linux-SSH-Setup)
+- **Mac** — see the SSH config notes in the main [emphaticsoft README](https://github.com/EMPHATICSoft/emphaticsoft#setting-up)
+- **Windows** — use WSL, then follow the [Linux SSH Setup](Linux-SSH-Setup) guide
