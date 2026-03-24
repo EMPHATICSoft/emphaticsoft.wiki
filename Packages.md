@@ -23,7 +23,32 @@ for how they fit together.
 
 ## art Services
 
-For how to use services in code, see the [Services](Services) page.
+See [Architecture](Architecture) for how services fit into the data-flow. To use
+a service in your module, obtain a handle via `art::ServiceHandle`:
+
+```cpp
+#include "RunHistory/RunHistoryService.h"
+
+art::ServiceHandle<runhist::RunHistoryService> rhs;
+auto rh = rhs->RunHist();
+std::cout << "Geometry file: " << rh->GeoFile()
+          << "  run: " << rh->Run() << std::endl;
+```
+
+In `CMakeLists.txt`, link both the package library and its service library:
+
+```cmake
+build_plugin(MyReco "module"
+  LIBRARIES PRIVATE
+    ChannelMap
+    ChannelMap_service
+    RunHistory
+    RunHistory_service
+    art_root_io::TFileService_service
+)
+```
+
+All services are configured via `Utilities/Services.fcl`.
 
 | Service | Header | Role |
 |---|---|---|

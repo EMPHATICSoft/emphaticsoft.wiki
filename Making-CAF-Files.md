@@ -1,33 +1,42 @@
-The following process assumes that emphaticsoft has been initialized up to and including the command ```source /exp/emph/app/users/tbarbera/emphaticsoft/ups/setup_for_development -p```. Information for this process can be found the EMPHATICSoft GitHub page: https://github.com/EMPHATICSoft/emphaticsoft.
+# Making CAF Files
 
---------
-Step 1
---------
+The following process assumes that emphaticsoft has been initialized. See
+[Computing Access](Computing-Access) for setup instructions.
 
-Go to the ```/exp/emph/app/users/<username_for_user>/build/fcl``` directory
+For the full production CAF workflow (including unpacking), see
+[Production: Unpacking the Data](Production-Unpacking-the-Data).
 
---------
-Step 2
---------
+## Steps
 
-Open ```CAFMaker.fcl``` and make ```GetMCTruth: false``` (if it is true). Save and close the file.
+### 1. Go to your build FCL directory
 
---------
-Step 3
---------
+```bash
+cd /exp/emph/app/users/<username>/build/fcl
+```
 
-In the same direcory, open ```prod_reco_ssdonly_caf_job.fcl```  and comment out ```physics.producers.cafmaker.GetMCTruth: false```
+### 2. Disable MC truth (for data)
 
---------
-Step 4
---------
+Open `CAFMaker.fcl` and set:
 
-To generate the caf file in any directory, use the command:
+```fcl
+GetMCTruth: false
+```
 
-```art -c prod_reco_ssdonly_caf_job.fcl /exp/emph/data/users/lackey32/unpack1c/artdaq/<Run_number>/emphdata_v03_02a_r<Run_number>_s<SubRun_number>.artdaq.root```
+### 3. Update the job FCL
 
-For example, a particular run may be:
+In the same directory, open `prod_reco_ssdonly_caf_job.fcl` and comment out:
 
-```art -c prod_reco_ssdonly_caf_job.fcl /exp/emph/data/users/lackey32/unpack1c/artdaq/2098/emphdata_v03_02a_r2098_s9.artdaq.root```
+```fcl
+# physics.producers.cafmaker.GetMCTruth: false
+```
 
-This produces a file named ```emphdata_v03_02a_r<Run_number>_s<SubRun_number>.artdata.ssdonly-caf.root``` which is the .caf file containing the analysis for the selected run.
+### 4. Run the CAF job
+
+```bash
+art -c prod_reco_ssdonly_caf_job.fcl \
+  /exp/emph/data/production/<prod>/<run_no>/emphdata_<ver>_r<run>_s<subrun>.artdaq.root
+```
+
+This produces `emphdata_<ver>_r<run>_s<subrun>.artdata.ssdonly-caf.root`.
+
+For current production file locations, see the [Production](Production) page.

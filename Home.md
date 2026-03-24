@@ -1,23 +1,53 @@
 Welcome to EMPHATIC!
 
-All things related to the EMPHATIC software ([emphaticsoft](https://github.com/EMPHATICSoft/emphaticsoft)) can be found on this wiki.
+All things related to the EMPHATIC software
+([emphaticsoft](https://github.com/EMPHATICSoft/emphaticsoft)) can be found on this
+wiki.
 
-One of the first things you will need to do is get [Computing Access](https://github.com/EMPHATICSoft/emphaticsoft/wiki/Computing-Access). 
-You should also join the [EMPHATIC Slack](https://github.com/EMPHATICSoft/emphaticsoft/wiki/Slack).
+One of the first things you will need to do is get
+[Computing Access](Computing-Access).
 
-* [Data Access](https://github.com/EMPHATICSoft/emphaticsoft/wiki/DataAccess)
-* [EMPHATIC Production](https://github.com/EMPHATICSoft/emphaticsoft/wiki/Production)
-* How to [run on the grid](https://github.com/EMPHATICSoft/emphaticsoft/wiki/FermiGrid-Batch-Submission)
-* How to use [art Services](https://github.com/EMPHATICSoft/emphaticsoft/wiki/Services) (for users of `Geometry`, `ChannelMap`, `DetGeoMap`, `RunHistory`, `Align`, `art-root-io`, etc.)
-* For details about the simulation, i.e. G4EMPH, see [EMPHATIC Simulation](https://github.com/EMPHATICSoft/emphaticsoft/wiki/Simulation)
-* [EMPHATIC databases](https://github.com/EMPHATICSoft/emphaticsoft/wiki/Databases)
-* How to use the [Event Display](https://github.com/EMPHATICSoft/emphaticsoft/wiki/EventDisplay)
-* What's a TOF? Is EMPHATIC an acronym? Check out the [Acronyms](https://github.com/EMPHATICSoft/emphaticsoft/wiki/Acronyms) page, and help populate
+To get started with the collaboration, join the EMPHATIC Slack workspace
+(`emphatic-t1396.slack.com`). Key channels: `#general`, `#emphatic_software`,
+`#operations`, `#daq`. Email Jon if you have trouble joining.
+
+## Data
+
+- [Runs](Runs) — data-taking periods (Run 1b, Run 1c) with good-run lists
+- [Production](Production) — production versions and file locations
+- [Production: Unpacking the Data](Production-Unpacking-the-Data) — converting raw
+  DAQ output to art ROOT files and CAFs
+- [Data Acquisition (DAQ)](Data-Acquisition) — DAQ system documentation
+- How to run on the grid: [FermiGrid Batch Submission](FermiGrid-Batch-Submission)
+- [File Storage](File-Storage)
+- [Databases](Databases) — conditions DB, IFBeam
+
+## Analysis
+
+- [Analysis](Analysis) — CAF file analysis, adding new data products
+- [Making CAF Files](Making-CAF-Files)
+
+## Detector & simulation
+
+- [Simulation](Simulation) — G4EMPH simulation chain
+- [Getting and Tweaking the Geometry](Getting-and-Tweaking-the-Geometry) — GDML
+  and alignment constants
+- [MTest Gas Cherenkov information](MTest-Gas-Cherenkov-information)
+- [Event Display](EventDisplayv2) — interactive 3D event display
+- [Online Monitoring (OnMon)](Online-Monitoring)
+
+## Alignment
+
+- [Millepede-II](Millepede-II) — track-based SSD alignment
 
 ## Developer reference
 
-* [Architecture](https://github.com/EMPHATICSoft/emphaticsoft/wiki/Architecture) — data-flow overview and design choices
-* [Packages](https://github.com/EMPHATICSoft/emphaticsoft/wiki/Packages) — full package inventory, services table, utility libraries
-* [Unit Tests](https://github.com/EMPHATICSoft/emphaticsoft/wiki/Unit-Tests) — Boost.Test unit tests for pure-C++ algorithm layers
+- [Architecture](Architecture) — data-flow overview and design choices
+- [Packages](Packages) — full package inventory, services table, utility libraries
+- [Unit Tests](Unit-Tests) — Boost.Test unit tests for pure-C++ algorithm layers
 
+## Other
 
+- What's a TOF? Is EMPHATIC an acronym? See the [Acronyms](Acronyms) page
+- [Computing Access](Computing-Access) — Fermilab accounts, GPVM login, build setup
+- [Phase 2 Operations](Phase-2-Operations)

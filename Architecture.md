@@ -36,7 +36,7 @@ Raw data uses `emph::rawdata::` types; simulation uses `sim::` types.
 
 **Services** provide event-independent conditions (geometry, magnetic field,
 channel map, alignment constants) via art's service registry — see the
-[Services](Services) page for how to use them in code.
+[Packages](Packages) page for the service reference table and usage examples.
 
 **CAF** (`caf::StandardRecord`) is a flat ROOT TTree filled by `CAFMaker`
 from all reco products. `CAFAna` analyses run over CAF files without needing
