@@ -1,114 +1,138 @@
-# Analyzing EMPHATIC data
+# Analysing EMPHATIC Data
 
-Several neutrino oscillation experiments use CAFAna in some form, or rather they produce CAFs (Common Analysis Files) that are conventional ntuples containing ROOT TTrees. Backend code for producing CAFs is written in C++ and analysis of these `*.caf.root` files is user-driven via simple ROOT macros or even at the ROOT command prompt.
+## CAF files
 
-[CAFAna](https://github.com/cafana ) is the umbrella name for the analysis framework from which emphatic CAF analysis is derived. EMPHATIC uses the functionality for producing the flat ntuples by way of the CAFMaker module. This module fills the CAF trees as dictated by the primary top-level object, StandardRecord. 
-In turn, StandardRecord. The main component of technology utilized from the CAFAna framework is the [SRPRoxy](https://github/com/cafana/SRProxy) sub-package. SRProxy ensures that the full record is never instantiated, and only the fields referenced in the analysis are read from the CAF file.
+CAFs (Common Analysis Files) are conventional ntuples stored as ROOT TTrees,
+inspired by the [CAFAna](https://github.com/cafana) framework used by several
+neutrino experiments. EMPHATIC has its own standalone implementation: the
+`CAFMaker` art module fills a `caf::StandardRecord` tree from all reconstructed
+data products. Analysis of `*.caf.root` files is user-driven via ROOT macros or at
+the ROOT command prompt.
 
-## Producing CAFs
+## Producing a CAF file
 
-In order to produce a CAF file one needs to have an input ROOT file that contains at least some fundamental `art` objects; preferably reconstructed objects as we develop more code.
+You need an input ROOT file containing art objects (preferably reconstructed
+objects). Run:
 
-`% art -c cafmaker_job.fcl <input-file> -o <output-file>`
+```bash
+art -c prod_reco_caf_job.fcl <input-file> -o <output-file>
+```
 
-If you haven't already follow the README instructions located at https://github.com/EMPHATICSoft/emphaticsoft#setting-up to set up the code for the first time on emphaticgpvm01.fnal.gov
-  
-Make sure to clone newest version of git repository, and build  
+See [Making CAF Files](Making-CAF-Files) for the full production workflow.
 
-Go to `emphaticsoft/StandardRecord/` 
+## Adding a new data product to the CAF
 
-- make copies of SRARing.cxx , SRARing.h , SRARingBranch.cxx and SRARingBranch.h (Example: SRSSDClust.cxx , SRSSDClust.h , SRSSDClustBranch.cxx and SRSSDClustBranch.h). 
+This walkthrough shows how to add a new branch to `StandardRecord` and wire it
+through `CAFMaker`, using `SSDCluster` (filled from `rb::SSDCluster`) as the
+example. The existing `ARing` / `ARICHFiller` files are used as templates.
 
-Going into .h file (SRSSDClust.h)
-- replace every instance of `ARing` with `SSDClust` (lines 2,4,5,12,15,16, and 27)
-- change the variables in the public class (lines 18-20) and replace with variables you are looking for
+### 1. Create the StandardRecord classes
 
-Going into .cxx file (SRSSDClust.cxx)
-- replace every instance of `ARing` with `SSDClust` (lines 2,7,11,21, and 26)
-- For simplicity of the example, we'll only fill average strip for the SSDCluster 
-- add `avgstrip(std::numeric_limits<float>::signaling_NaN())` and delete everything else in `namespace caf` (lines 12-16)
-- delete lines 28 and 29 and replace with `avgstrip = -5`;  
+In `emphaticsoft/StandardRecord/`, copy the four `ARing` files and rename for
+your new type:
 
-Going into Branch.h file (SRSSDClustBranch.h)
-- replace every instance of `SRARing` with `SRSSDClust` (lines 2,4,5,6,13,16,17,19, and 28) 
-- replace `arich` with `clust` (line 19)
-- replace `narich` with `nclust` (line 20)
+```text
+SRARing.h            → SRSSDClust.h
+SRARing.cxx          → SRSSDClust.cxx
+SRARingBranch.h      → SRSSDClustBranch.h
+SRARingBranch.cxx    → SRSSDClustBranch.cxx
+```
 
-Going into Branch.cxx file (SRSSDClustBranch.cxx)
-- replace every instance of ARing with SSDClust  (lines 2,3,7,12,18, and 23)
-- replace `narich` with `nclust` (lines 13, and 25)
-- replace `arich` with `clust` (line 25)
+**`SRSSDClust.h`** — replace every `ARing` with `SSDClust`; update the public
+member variables for the fields you want to store.
 
-Going into StandardRecord.h
-- add: `#include "StandardRecord/SRSSDClustBranch.h"` (after line 15)  
-- add:  `SRSSDClustBranch cluster;` to public class (after line 32)
+**`SRSSDClust.cxx`** — replace every `ARing` with `SSDClust`; update the
+constructor initialiser list to match your new members (using
+`std::numeric_limits<float>::signaling_NaN()` for uninitialised floats).
 
-Going into StandardRecord.cxx  
-- add: `cluster()` (after line 8)
+**`SRSSDClustBranch.h`** — replace every `SRARing` with `SRSSDClust`; replace
+`arich` → `clust` and `narich` → `nclust`.
 
-Going into classes_def.xml
-- copy SRAring and SRAringBranch sections and change the names 
-- get rid of `<version ClassVersion="..." checksum=".."/>`  line because build takes care of that
+**`SRSSDClustBranch.cxx`** — replace every `ARing` → `SSDClust`, `narich` →
+`nclust`, `arich` → `clust`.
 
-Go to build directory 
-- run `ninja` 
-- should get error, the first time, but this is expected, run `ninja` again
-- if you go back to classes_def.xml , you can see that a check sum line was added for SSDClust and SSDCLustBranch
+**`StandardRecord.h`** — add the include and declare the branch:
 
-These are all the necessary changes to `emphaticsoft/StandardRecord` 
+```cpp
+#include "StandardRecord/SRSSDClustBranch.h"
+// inside the StandardRecord class:
+SRSSDClustBranch cluster;
+```
 
-Go to `emphaticsoft/CAFMaker`
+**`StandardRecord.cxx`** — add `cluster()` to the constructor initialiser list.
 
-Going into CAFMaker.fcl
-- add: `SSDClustLabel: "ssdclusts" ` (after line 9)
+**`classes_def.xml`** — copy the `SRARing` and `SRARingBranch` entries, rename
+them, and delete any `<version ClassVersion="..." checksum="..."/>` lines (the
+build regenerates these automatically).
 
-Going into CAFMakerParams.h
-- add:    `Atom<string> SSDClustLabel    {Name("SSDClustLabel")}; ` (after line 28)
+### 2. Build
 
-Going into CMakeLists.txt
+```bash
+ninja
+```
 
-- Add: `RecoBase` to `art_make_library` and `simple_plugin` sections (after lines 20 and 46)  
+The first build will fail with a checksum error — this is expected. Run `ninja`
+again and it will succeed. `classes_def.xml` will now have the new checksum
+entries filled in.
 
-- If raw data is needed, add `RawData` to these sections as well
+### 3. Update CAFMaker
 
-Going into CAFMaker_module.cc    
-- Add `#include "RecoBase/SSDCluster.h" ` in // emphaticsoft includes section (line 44)
-- Copy // Get ARing info from ARichReco section (lines 186-189)  
-- Paste below (line 190)  
-- Replace `ARICHFiller` with `ClusterFiller`  
-- Replace `arichf` with `clustf`  
-- Replace `ARingLabel()` with `SSDClustLabel()`  
-- Add: `#include "CAFMaker/SSDClustsFiller.h" ` in // CAF filler includes section (line 51)  
+**`CAFMaker.fcl`** — add the input label:
 
-Going into prod_reco_caf_job.fcl 
-- add `#include "MakeSSDClusters.fcl" ` (after line 6) 
-- add `ssdclusts: @local::standard_ssdclust ` to producers (after line 41)
-- add `ssdclusts` to analyzers in line 47. Should now be `makecaf:   [ arichreco, ssdclusts, cafmaker ]`
-- add `physics.producers.ssdclust.FillTTree: false` (after line 56) to hardcode an override
-- add `physics.producers.ssdclusts.CheckDQ: false` so it doesn't check the Data Quality
+```fcl
+SSDClustLabel: "ssdclusts"
+```
 
-- Make copies of ARICHFiller.h and ARICHFiller.cxx 
+**`CAFMakerParams.h`** — add the corresponding parameter:
 
-Going into Filler.h file (ex: SSDClustsFiller.h)  
--Replace `ARICHFILLER` with `SSDClustsFILLER` (lines 5,6,25)  
--Replace `ARICHFiller` with `SSDClustsFiller` (lines 2,13)  
+```cpp
+Atom<string> SSDClustLabel { Name("SSDClustLabel") };
+```
 
-Going into Filler.cxx file (ex: ClusterFiller.cxx)
-- Replace ARICHFiller with  ClusterFiller (lines 2,14)  
-- Add #include "CAFMaker/ClusterFiller.h" (after line is 6)  
-- If raw data is needed, add: #include "RawData/SSDRawDigit.h" (after line 8 )  
-- Replace `ARing` with `SSDCluster` (line 16,26)  
-- Replace `arv` with `clusterv` (line 16,18,20,22,27)  
-- Replace `arings` with `ssdclusters` (line 26,27,29)  
-- Replace `ringId` with `clusterId` (lines 29, 34)  
-- Replace `ring` with `cluster` (lines 30,31)  
-- Replace `arich` with `clust` (line 30,31)  
-- Replace `SRARing` with `SRSSDClust` (lines 30,31)  
-- Replace `srARing` with `srSSDClust` (line 31)  
-- In line 33,  change  `srARing` to `srSSDClust`, `arings` to `ssdclusters`, `ringId` to `clusterId`, and replace `nhit` and `Nhits()` with your variable.  
-**Repeat this line for all of the leaves you need to create!!**
- 
-***If using phase 1c data***
+**`CMakeLists.txt`** — add `RecoBase` (and `RawData` if raw digits are needed)
+to both the library and plugin sections.
 
-Go to `emphaticsoft/Geometry/service`
-- change line 5 to `GeoFileName: "gdml/phase1c.gdml" ` in file Geometry.fcl
+### 4. Create the Filler
+
+In `emphaticsoft/CAFMaker/`, copy `ARICHFiller.h` and `ARICHFiller.cxx` and
+rename:
+
+```text
+ARICHFiller.h   → SSDClustsFiller.h
+ARICHFiller.cxx → SSDClustsFiller.cxx  (or ClusterFiller.cxx)
+```
+
+Update the include guards, class name, data product type (`rb::SSDCluster`
+instead of `rb::ARing`), and member variable names throughout both files.
+The `Fill()` method should loop over the input collection and populate your
+`SRSSDClust` fields — **add one `caf::` assignment per leaf you need**.
+
+### 5. Wire up CAFMaker_module.cc
+
+- Add `#include "RecoBase/SSDCluster.h"` in the emphaticsoft includes block.
+- Add `#include "CAFMaker/SSDClustsFiller.h"` in the CAF filler includes block.
+- Copy the `ARICHFiller` instantiation and replace with `SSDClustsFiller` /
+  `SSDClustLabel()`.
+
+### 6. Update the job FCL
+
+In `prod_reco_caf_job.fcl`:
+
+```fcl
+#include "MakeSSDClusters.fcl"
+
+# in physics.producers:
+ssdclusts: @local::standard_ssdclust
+
+# in physics.analyzers path, add ssdclusts:
+makecaf: [ arichreco, ssdclusts, cafmaker ]
+
+# overrides:
+physics.producers.ssdclust.FillTTree: false
+physics.producers.ssdclusts.CheckDQ:  false
+```
+
+---
+
+> **Phase 1c data:** set `GeoFileName: "gdml/phase1c.gdml"` in
+> `emphaticsoft/Geometry/service/Geometry.fcl`.
