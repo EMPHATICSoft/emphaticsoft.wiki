@@ -1,4 +1,19 @@
-EMPHATIC uses PostgreSQL databases (a standard for Fermilab experiments, supported by Fermilab Computing Division), and the offline software uses the Fermilab-supported [Query Engine](https://cdcvs.fnal.gov/redmine/projects/qengine/wiki) and [Conditions Database](https://cdcvs.fnal.gov/redmine/projects/condb/wiki) web interfaces to both read and write to tables.  There are generally two types of database tables: "flat" tables, which are simply columns and rows, and "conditions" tables, which contain data associated with a "validity context" which typically has data associated by at least (timestamp, channel).
+# Databases
 
-Note too that we also use the "ifbeam" database, which stores all of the data associated with the various beamline settings and read backs. See the [IFBeam Wiki](https://cdcvs.fnal.gov/redmine/projects/ifbeamdata/wiki) and the [IFBeam Data Server](https://dbweb8.fnal.gov:8443/ifbeam/app/) for more details if you are interested.  The EMPHATIC code that extracts information from the ifbeam database lives in the `SpillInfo` package.
+EMPHATIC uses PostgreSQL databases (standard for Fermilab experiments) via two
+Fermilab-supported web interfaces:
 
+- [Query Engine](https://cdcvs.fnal.gov/redmine/projects/qengine/wiki) — general
+  query interface for flat tables (simple rows and columns)
+- [Conditions Database](https://cdcvs.fnal.gov/redmine/projects/condb/wiki) —
+  for conditions tables, where data is associated with a validity context (at
+  minimum: timestamp and channel)
+
+## IFBeam
+
+EMPHATIC also uses the **IFBeam** database, which stores beamline settings and
+readbacks. The `SpillInfo` package handles all IFBeam queries and populates the
+`rb::Spill` data product.
+
+- [IFBeam Wiki](https://cdcvs.fnal.gov/redmine/projects/ifbeamdata/wiki)
+- [IFBeam Data Server](https://dbweb8.fnal.gov:8443/ifbeam/app/)
