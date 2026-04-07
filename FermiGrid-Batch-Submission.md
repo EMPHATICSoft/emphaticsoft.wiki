@@ -38,7 +38,7 @@ Confirm that emphprod and your custom emphaticsoft area work correctly together.
 
 `export JOBSUB_GROUP=emphatic`
 
-If you are building payloads directly from local source/build directories (the default), also set:
+If you are building payloads (tarballs of code and build) directly from local source/build directories (the default), also set:
 
 `export EMPH_CODE_DIR=/path/to/emphaticsoft`
 
