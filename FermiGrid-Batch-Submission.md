@@ -31,26 +31,29 @@ Confirm that emphprod and your custom emphaticsoft area work correctly together.
 `export JOBSUB_GROUP=emphatic`
 
 ## Job Submission Scripts
-emphprod provides two job submission scripts:
-* submitGenerator.sh: Good for generating new MC samples.  Submits jobs that take no input files to process.
-* submitReconstruction.sh: Good for running reconstruction or generating CAF files.  Submits jobs that take exactly one input file to process.
+emphprod now provides one primary submission entry point with two modes:
+* `submit_emph_art.py gen`: Good for generating new MC samples.  Submits jobs that take no input files to process.
+* `submit_emph_art.py reco`: Good for running reconstruction or generating CAF files.  Submits jobs that take one input file per grid job from a list.
 
-Try running `bash WORKDIR/emphprod/emphgridutils/bin/generateMCJob.sh --help` to see an explanation of how to run it.  `submitRecontruction.sh` will also give you an explanation if you run it with just `--help`.
+The canonical quick reference for options and examples is:
+`emphprod/emphgridutils/bin/submit_emph_art.md`
 
-To test job submission, first run `submitGenerator.sh`:
+Try running `WORKDIR/emphprod/emphgridutils/bin/generateMCJob.sh --help` to see an explanation of how to run it.  `submit_emph_art.py --help` will show all submission options.
+
+To test job submission, first run `submit_emph_art.py gen`:
 1. Log in to an EMPHATIC GPVM to get a _new_ terminal with no environment set up.  Make sure you're in an Alma Linux 9 environment and have **not** started an SL7 container yet with `sl7-emph`.
 2. `export JOBSUB_GROUP=emphatic`
 3. cd WORKDIR
-4. `bash emphprod/emphgridutils/bin/submitGenerator.sh emphprod/emphgridutils/bin/g4gen_template.fcl emphprod/emphgridutils/bin/generateMCJob.sh 100 #This make take a few minutes to save your working directory`
+4. `emphprod/emphgridutils/bin/submit_emph_art.py gen emphprod/emphgridutils/bin/g4gen_template.fcl emphprod/emphgridutils/bin/generateMCJob.sh 100 #This may take a few minutes while it prepares your code tarball`
 5. **Don't close this terminal yet.**  You will need the text it printed to get log files from your grid jobs.
-5. Monitor your jobs' progress with `jobsub_q --user $USER` or better yet `watch -n 10 jobsub_q --user $USER`.  Use CTRL+C to exit `watch` when all jobs have finished.
+6. Monitor your jobs' progress with `jobsub_q --user $USER` or better yet `watch -n 10 jobsub_q --user $USER`.  Use CTRL+C to exit `watch` when all jobs have finished.
 
 ## Viewing the Results
 First, check the output of `jobsub_q --user $USER`.  If it talks about "held" jobs, then your grid jobs didn't work and need to be debugged.
 
 Next, look for the output files.  Output simulation files go to `/pnfs/emphatic/persistent/users/${USER}/testSimulation` by default.  You should see directories with names like `job_42` with `.root` and other files in them if the grid jobs worked.
 
-If your grid jobs didn't work, then the first step to debugging them is to retrieve log files.  If you still have the terminal that submitted your grid jobs, look for the text it printed at the end of `submitGenerator.sh`.  It has a job ID number that you can use with `jobsub_fetchlog`:
+If your grid jobs didn't work, then the first step to debugging them is to retrieve log files.  If you still have the terminal that submitted your grid jobs, look for the text it printed from `jobsub_submit`.  It has a job ID number that you can use with `jobsub_fetchlog`:
 
 1. `jobsub_fetchlog JOBID #Fill in JOBID`
 2. `tar -xf  *@jobsub04.fnal.gov.tgz #Untar the tarball file jobsub_fetchlog downloads`
@@ -61,21 +64,22 @@ The .out files are what your job printed to stdout, like `mf::LogInfo()`, `std::
 You can also find useful details about your grid jobs, sometimes including log files, by exploring [fifemon](https://fifemon.fnal.gov/monitor/d/000000116/user-batch-details?orgId=1&var-cluster=fifebatch&var-user=aolivier&from=0&to=1733961703553)
 
 ## Reconstruction
-Production experts may need to reconstruct large digitized MC or raw data samples before producing CAF files.  This is what `submitReconstruction.sh` is designed to do.  It runs one job for each of a list of file names to process.  That list can either come from regular expressions (`/path/to/*.root`) on the command line or a file or shell utility through stdin.
+Production experts may need to reconstruct large digitized MC or raw data samples before producing CAF files.  This is what `submit_emph_art.py reco` is designed to do.  It runs one job for each file in a list of input file names.  That list can come from regular expressions (`/path/to/*.root`) on the command line or from stdin.
 
 1. `cd WORKDIR`
 2. Create a file with a list of files to process: `find /pnfs/emphatic/persistent/users/$USER/testSimulation -name "testSimulation.root" > demoFileList.txt`
-3. `./emphprod/emphgridutils/bin/submitReconstruction.sh emphaticsoft/CAFMaker/prod_reco_caf_job.fcl < demoFileList.txt`
+3. `./emphprod/emphgridutils/bin/submit_emph_art.py reco emphaticsoft/CAFMaker/prod_reco_caf_job.fcl --stdin < demoFileList.txt`
 4. Wait for jobs to complete: `watch -n 10 jobsub_q --user $USER`
 5. Check that jobs succeeded by looking for CAF files in `/pnfs/emphatic/persistent/users/$USER/testReconstruction/job_*/*.caf.root`
 
-That `< demoFileList.txt` is a way to send a file's contents to stdin in bash.  You could actually do this in one line by piping the output of `find` directly to `submitReconstruction.sh`:
+That `< demoFileList.txt` is a way to send a file's contents to stdin in bash.  You can also do this in one line by piping the output of `find` directly to `submit_emph_art.py reco`:
 
-`find /pnfs/emphatic/persistent/users/$USER/testSimulation -name "testSimulation.root" > demoFileList.txt | ./emphprod/emphgridutils/bin/submitReconstruction.sh emphaticsoft/CAFMaker/prod_reco_caf_job.fcl`
+`find /pnfs/emphatic/persistent/users/$USER/testSimulation -name "testSimulation.root" | ./emphprod/emphgridutils/bin/submit_emph_art.py reco emphaticsoft/CAFMaker/prod_reco_caf_job.fcl --stdin`
 
 A few other things to notice:
-* If you run `submitGenerator.sh` again right now with the same arguments as before, it won't work.  You'd be trying to write to `/pnfs/emphatic/persistent/users/$USER/testSimulation` which PNFS will silently let you do... and then lock up disk access for everyone using the grid!  Both `submitGenerator.sh` and `submitReconstruction.sh` have an optional argument for a directory on /pnfs to write to.  They will stop without doing anything if that directory already exists or doesn't start with `/pnfs/emphatic/persistent`.
-* `submitGenerator.sh` spent a while creating a tarball.  Then `submitReconstruction.sh` had to do it again, even if you didn't change anything in WORKDIR.  This wastes a little time.  It would be ideal if someone could figure out how to check whether the code tarball can be reused.
+* If you run `submit_emph_art.py gen` again right now with the same arguments as before, it won't work by default.  You would be trying to write to `/pnfs/emphatic/persistent/users/$USER/testSimulation`, and reusing output directories on pnfs is unsafe.  The script checks this and stops if the output directory already exists or is not under `/pnfs/emphatic/persistent`.
+* `submit_emph_art.py gen` and `submit_emph_art.py reco` each build a tarball payload for submission.  Running both back-to-back may repeat that packaging work.
+* `submitGenerator.sh` and `submitReconstruction.sh` still exist as temporary wrappers, but new usage should call `submit_emph_art.py` directly.
 
 # Useful links
 - [jobsub_lite](https://fifewiki.fnal.gov/wiki/Jobsub_Lite)
