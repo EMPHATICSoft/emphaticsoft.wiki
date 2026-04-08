@@ -54,7 +54,7 @@ emphprod now provides one primary submission entry point with two modes:
 * `submit_emph_art.py reco`: Good for running reconstruction or generating CAF files.  Submits jobs that take one input file per grid job from a list.
 
 The canonical quick reference for options and examples is:
-`emphprod/emphgridutils/bin/submit_emph_art.md`
+[Submission Script Quick Guide](Submission-Script-Quick-Guide)
 
 Run `WORKDIR/emphprod/emphgridutils/bin/submit_emph_art.py --help` to see all submission options.
 
@@ -63,17 +63,17 @@ To test job submission, first run a smoke test with `submit_emph_art.py gen`:
 1. Log in to an EMPHATIC GPVM to get a _new_ terminal with no environment set up.  Make sure you're in an Alma Linux 9 environment and have **not** started an SL7 container yet with `sl7-emph`.
 2. `export JOBSUB_GROUP=emphatic`
 3. cd WORKDIR
-4. `emphprod/emphgridutils/bin/submit_emph_art.py gen emphprod/emphgridutils/bin/g4gen_template.fcl emphprod/emphgridutils/bin/generateMCJob.sh 100 --smoke-test #This submits one real job with 3 events`
+4. `emphprod/emphgridutils/bin/submit_emph_art.py gen emphprod/emphgridutils/bin/generateMCJob.sh --njobs 100 --smoke-test #This submits one real job with 3 events`
 5. **Don't close this terminal yet.**  You will need the text it printed to get log files from your grid jobs.
 6. Monitor your jobs' progress with `jobsub_q --user $USER` or better yet `watch -n 10 jobsub_q --user $USER`.  Use CTRL+C to exit `watch` when all jobs have finished.
 
-Once smoke-test works, rerun without `--smoke-test` for full production statistics.
+Once smoke-test works, rerun without `--smoke-test` for full production statistics, and pass an explicit production output directory with `--output`.
 
 ## Viewing the Results
 
 First, check the output of `jobsub_q --user $USER`.  If it talks about "held" jobs, then your grid jobs didn't work and need to be debugged.
 
-Next, look for the output files.  Output simulation files go to `/pnfs/emphatic/persistent/users/${USER}/testSimulation` by default.  You should see directories with names like `job_42` with `.root` and other files in them if the grid jobs worked.
+Next, look for the output files.  In smoke-test mode, output simulation files default to `/pnfs/emphatic/scratch/users/${USER}/testSimulation` unless you pass `--output`.  For production runs, pass `--output` explicitly and choose either scratch (preferred for short-lived work) or persistent (for long-lived outputs).
 
 If your grid jobs didn't work, then the first step to debugging them is to retrieve log files.  If you still have the terminal that submitted your grid jobs, look for the text it printed from `jobsub_submit`.  It has a job ID number that you can use with `jobsub_fetchlog`:
 
@@ -106,7 +106,7 @@ That `< demoFileList.txt` is a way to send a file's contents to stdin in bash.  
 
 A few other things to notice:
 
-* If you run `submit_emph_art.py gen` again right now with the same arguments as before, it won't work by default.  You would be trying to write to `/pnfs/emphatic/persistent/users/$USER/testSimulation`, and reusing output directories on pnfs is unsafe.  The script checks this and stops if the output directory already exists or is not under `/pnfs/emphatic/persistent`.
+* For non-smoke submissions, `--output` is required.  For smoke-test submissions, output defaults to `/pnfs/emphatic/scratch/users/$USER/...`.  Output paths must be under `/pnfs/emphatic/scratch/users/...` or `/pnfs/emphatic/persistent/users/...`.
 * `submit_emph_art.py gen` and `submit_emph_art.py reco` each build a payload tarball by default.  Running both back-to-back may repeat that packaging work unless you reuse `--payload-tarball`.
 * `submitGenerator.sh` and `submitReconstruction.sh` still exist as temporary wrappers, but new usage should call `submit_emph_art.py` directly.
 
