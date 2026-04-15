@@ -83,7 +83,13 @@ First, check the output of `jobsub_q --user $USER`.  If it talks about "held" jo
 
 Next, look for the output files.  In smoke-test mode, output simulation files default to `/pnfs/emphatic/scratch/users/${USER}/testSimulation` unless you pass `--output`.  For production runs, pass `--output` explicitly and choose either scratch (preferred for short-lived work) or persistent (for long-lived outputs).
 
-If your grid jobs didn't work, then the first step to debugging them is to retrieve log files.  If you still have the terminal that submitted your grid jobs, look for the text it printed from `jobsub_submit`.  It has a job ID number that you can use with `jobsub_fetchlog`:
+If your grid jobs didn't work, then the first step to debugging them is to retrieve log files.  If you still have the terminal that submitted your grid jobs, look for the text it printed from `jobsub_submit`.  It has a job ID number that you can use with `jobsub_fetchlog`.
+
+If you do not still have that terminal output, you can always recover the job ID from FIFE Monitoring (FIFEMON):
+
+`https://fifemon.fnal.gov/monitor/d/000000167/user-batch-history?var-cluster=fifebatch&var-user=gsdavies&orgId=1&refresh=5m`
+
+Replace `gsdavies` with your own username in that URL.  Then find the relevant submission in the history view and use its job ID with `jobsub_fetchlog`:
 
 1. `jobsub_fetchlog JOBID #Fill in JOBID`
 2. `tar -xf  *@jobsub04.fnal.gov.tgz #Untar the tarball file jobsub_fetchlog downloads`
