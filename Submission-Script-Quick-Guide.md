@@ -42,6 +42,7 @@ emphgridutils/bin/submit_emph_art.py gen \
   --run-number 2408 \
   --first-subrun 1 \
   --iterate-id subrun \
+  --nEvts 1000 \
   --template emphgridutils/bin/g4gen_template.fcl \
   --output /pnfs/emphatic/scratch/users/$USER/prod6/testSimulation
 ```
@@ -86,6 +87,7 @@ Generator options:
 - `--iterate-id {subrun,run}`: choose which identifier increments with `PROCESS`
   - `subrun` keeps the run fixed and increments the subrun (default)
   - `run` increments the run and keeps the subrun fixed, matching the old behavior
+- `--nEvts N`: value written into `source.maxEvents` in the generated FHiCL; default is `10`
 - `--output PATH`: output directory
   - required for non-smoke submissions
   - optional for smoke-test (auto-defaults to scratch)
@@ -120,6 +122,7 @@ export EMPH_BUILD_DIR=/path/to/build
 - In dry-run output, confirm payload arguments are present: `--tar_file_name dropbox://...` and `--use-cvmfs-dropbox`.
 - `--smoke-test` injects `EMPH_TEST_EVENTS=3` into the worker environment, and the wrapper translates that to `art -n 3 ...`.
 - In generator mode, the default metadata pattern is fixed run `2408` with subrun incremented from `1` using `PROCESS`.
+- `--nEvts` sets `source.maxEvents` in the generated FHiCL. During smoke tests, the wrapper still runs `art -n 3`, so the smoke test stays a 3-event job regardless of `--nEvts`.
 - `--smoke-test` is strict about reusing output directories; non-smoke submissions allow existing output directories.
 - Scratch is preferred for active/short-lived production output. Copy only outputs you want to keep into persistent storage.
 - Generated wrapper scripts and reconstruction input lists are written into a dedicated local staging directory under `staging_dir/`.
