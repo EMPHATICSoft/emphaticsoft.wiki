@@ -63,7 +63,7 @@ To test job submission, first run a smoke test with `submit_emph_art.py gen`:
 1. Log in to an EMPHATIC GPVM to get a _new_ terminal with no environment set up.  Make sure you're in an Alma Linux 9 environment and have **not** started an SL7 container yet with `sl7-emph`.
 2. `export JOBSUB_GROUP=emphatic`
 3. cd WORKDIR
-4. `emphprod/emphgridutils/bin/submit_emph_art.py gen emphprod/emphgridutils/bin/generateMCJob.sh --njobs 100 --run-number 2408 --first-subrun 1 --iterate-id subrun --nEvts 1000 --smoke-test #This submits one real job with 3 events`
+4. `emphprod/emphgridutils/bin/submit_emph_art.py gen emphprod/emphgridutils/bin/generateMCJob.sh --njobs 100 --run-number 2408 --first-subrun 1 --nEvts 1000 --smoke-test #This submits one real job with 3 events`
 5. **Don't close this terminal yet.**  You will need the text it printed to get log files from your grid jobs.
 6. Monitor your jobs' progress with `jobsub_q --user $USER` or better yet `watch -n 10 jobsub_q --user $USER`.  Use CTRL+C to exit `watch` when all jobs have finished.
 
@@ -73,10 +73,10 @@ For generator submissions, the default metadata behavior is now:
 
 * `--run-number 2408`
 * `--first-subrun 1`
-* `--iterate-id subrun`
+* no `--subruns-per-run`, so run stays fixed
 * `--nEvts 10` by default, or your chosen event count
 
-That means all jobs keep the same run number by default, increment the subrun with `PROCESS`, and write `source.maxEvents` from `--nEvts`.  If you want the old behavior, pass `--iterate-id run` to increment the run number instead.  Smoke tests still run only 3 events because the wrapper calls `art -n 3`.
+That means all jobs keep the same run number by default, increment the subrun with `PROCESS`, and write `source.maxEvents` from `--nEvts`.  If you want both run and subrun to iterate, pass `--subruns-per-run N`; then the subrun increments within a run and the run increments after every `N` subruns.  Smoke tests still run only 3 events because the wrapper calls `art -n 3`.
 
 ## Viewing the Results
 
@@ -122,7 +122,7 @@ That `< demoFileList.txt` is a way to send a file's contents to stdin in bash.  
 A few other things to notice:
 
 * For non-smoke submissions, `--output` is required.  For smoke-test submissions, output defaults to `/pnfs/emphatic/scratch/users/$USER/...`.  Output paths must be under `/pnfs/emphatic/scratch/users/...` or `/pnfs/emphatic/persistent/users/...`.
-* Generator metadata is CLI-controlled: `--run-number`, `--first-subrun`, `--iterate-id {subrun,run}`, and `--nEvts`.  The default is a fixed run with iterated subrun.
+* Generator metadata is CLI-controlled: `--run-number`, `--first-subrun`, `--subruns-per-run`, and `--nEvts`.  The default is a fixed run with iterated subrun.
 * `submit_emph_art.py gen` and `submit_emph_art.py reco` each build a payload tarball by default.  Running both back-to-back may repeat that packaging work unless you reuse `--payload-tarball`.
 * `submitGenerator.sh` and `submitReconstruction.sh` still exist as temporary wrappers, but new usage should call `submit_emph_art.py` directly.
 
