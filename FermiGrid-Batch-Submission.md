@@ -63,11 +63,19 @@ To test job submission, first run a smoke test with `submit_emph_art.py gen`:
 1. Log in to an EMPHATIC GPVM to get a _new_ terminal with no environment set up.  Make sure you're in an Alma Linux 9 environment and have **not** started an SL7 container yet with `sl7-emph`.
 2. `export JOBSUB_GROUP=emphatic`
 3. cd WORKDIR
-4. `emphprod/emphgridutils/bin/submit_emph_art.py gen emphprod/emphgridutils/bin/generateMCJob.sh --njobs 100 --smoke-test #This submits one real job with 3 events`
+4. `emphprod/emphgridutils/bin/submit_emph_art.py gen emphprod/emphgridutils/bin/generateMCJob.sh --njobs 100 --run-number 2408 --first-subrun 1 --iterate-id subrun --smoke-test #This submits one real job with 3 events`
 5. **Don't close this terminal yet.**  You will need the text it printed to get log files from your grid jobs.
 6. Monitor your jobs' progress with `jobsub_q --user $USER` or better yet `watch -n 10 jobsub_q --user $USER`.  Use CTRL+C to exit `watch` when all jobs have finished.
 
 Once smoke-test works, rerun without `--smoke-test` for full production statistics, and pass an explicit production output directory with `--output`.
+
+For generator submissions, the default metadata behavior is now:
+
+* `--run-number 2408`
+* `--first-subrun 1`
+* `--iterate-id subrun`
+
+That means all jobs keep the same run number by default and increment the subrun with `PROCESS`.  If you want the old behavior, pass `--iterate-id run` to increment the run number instead.
 
 ## Viewing the Results
 
@@ -107,6 +115,7 @@ That `< demoFileList.txt` is a way to send a file's contents to stdin in bash.  
 A few other things to notice:
 
 * For non-smoke submissions, `--output` is required.  For smoke-test submissions, output defaults to `/pnfs/emphatic/scratch/users/$USER/...`.  Output paths must be under `/pnfs/emphatic/scratch/users/...` or `/pnfs/emphatic/persistent/users/...`.
+* Generator metadata is CLI-controlled: `--run-number`, `--first-subrun`, and `--iterate-id {subrun,run}`.  The default is a fixed run with iterated subrun.
 * `submit_emph_art.py gen` and `submit_emph_art.py reco` each build a payload tarball by default.  Running both back-to-back may repeat that packaging work unless you reuse `--payload-tarball`.
 * `submitGenerator.sh` and `submitReconstruction.sh` still exist as temporary wrappers, but new usage should call `submit_emph_art.py` directly.
 

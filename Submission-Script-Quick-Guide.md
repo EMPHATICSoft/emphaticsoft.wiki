@@ -39,6 +39,9 @@ Generator mode:
 emphgridutils/bin/submit_emph_art.py gen \
   emphgridutils/bin/generateMCJob.sh \
   --njobs 20 \
+  --run-number 2408 \
+  --first-subrun 1 \
+  --iterate-id subrun \
   --template emphgridutils/bin/g4gen_template.fcl \
   --output /pnfs/emphatic/scratch/users/$USER/prod6/testSimulation
 ```
@@ -78,6 +81,11 @@ Generator options:
 
 - `--njobs N`: number of generation jobs to submit (required)
 - `--template PATH`: generation template FHiCL (optional; defaults to `g4gen_template.fcl`)
+- `--run-number N`: base run number for generated jobs; default is `2408`
+- `--first-subrun N`: starting subrun number; default is `1`
+- `--iterate-id {subrun,run}`: choose which identifier increments with `PROCESS`
+  - `subrun` keeps the run fixed and increments the subrun (default)
+  - `run` increments the run and keeps the subrun fixed, matching the old behavior
 - `--output PATH`: output directory
   - required for non-smoke submissions
   - optional for smoke-test (auto-defaults to scratch)
@@ -111,6 +119,7 @@ export EMPH_BUILD_DIR=/path/to/build
 - Use `--dry-run --print-jobsub` first when trying a new command. This lets you confirm what would be submitted before sending real jobs.
 - In dry-run output, confirm payload arguments are present: `--tar_file_name dropbox://...` and `--use-cvmfs-dropbox`.
 - `--smoke-test` injects `EMPH_TEST_EVENTS=3` into the worker environment, and the wrapper translates that to `art -n 3 ...`.
+- In generator mode, the default metadata pattern is fixed run `2408` with subrun incremented from `1` using `PROCESS`.
 - `--smoke-test` is strict about reusing output directories; non-smoke submissions allow existing output directories.
 - Scratch is preferred for active/short-lived production output. Copy only outputs you want to keep into persistent storage.
 - Generated wrapper scripts and reconstruction input lists are written into a dedicated local staging directory under `staging_dir/`.
