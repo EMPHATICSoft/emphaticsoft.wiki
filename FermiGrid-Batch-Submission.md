@@ -14,14 +14,16 @@ The [emphprod](https://github.com/EMPHATICSoft/emphprod) repository has [scripts
 
 The Fermigrid can only access software from `/cvmfs` and .root files from `/pnfs`.  All other files have to be copied.  This is handled by a high-throughput computing package called [HTCondor](https://htcondor.org/) which is very flexible and thus very complicated.  So a tool called [jobsub](https://jobsub.fnal.gov/) wraps around HTCondor for us at Fermilab.  jobsub knows how to submit shell scripts with custom code, but it doesn't know what [ART](https://art.fnal.gov/) is, and it doesn't know how to protect Fermilab's storage system from requests it can't fulfill.  emphprod solves these problems.  It submits EMPHATIC ART jobs reliably with attention to details about where code comes from and how to use Fermilab's disk systems safely.
 
-# Join Our jobsub Group
+# Join Our Group
 
-To be able to submit jobs via the FermiGrid batch system you need to be a member of the `emphatic` FERRY group.
+To be able to submit jobs via the FermiGrid batch system you need to be a member of the `emphatic` virtual organization (VO).
 
-To request access to this group:
+To request membership:
 
-1. Submit a [SNOW ticket](https://fermi.servicenowservices.com/com.glideapp.servicecatalog_cat_item_view.do?sysparm_id=69cd40d76fddd2005232ce026e3ee41e&amp;sysparm_service=0b0edab06f9c12001265d15eae3ee42c&amp;sysparm_affiliation=) to the Batch Job Management group
-2. The ticket should request membership of the `emphatic` FERRY group for batch job submission.  This is a change from the old group name at the experts' request!
+1. Submit an [Affiliation/Experiment/Collaboration Membership Request](
+https://fermi.servicenowservices.com/now/nav/ui/classic/params/target/com.glideapp.servicecatalog_cat_item_view.do%3Fv%3D1%26sysparm_id%3D9a35be8d1b42a550746aa82fe54bcb6f%26sysparm_link_parent%3Da5a8218af15014008638c2db58a72314%26sysparm_catalog%3De0d08b13c3330100c8b837659bba8fb4%26sysparm_catalog_view%3Dcatalog_default%26sysparm_view%3Dcatalog_default) to the Fermi Service Desk
+2. Select **Add**
+3. Under *Additional Affiliation* select "EMPHATIC"
 
 # Get the software
 
@@ -45,6 +47,11 @@ If you are building payloads (tarballs of code and build) directly from local so
 `export EMPH_BUILD_DIR=/path/to/emphaticsoft-build`
 
 Alternatively, you can pass `--payload-tarball /path/to/emph_payload.tar.gz` to reuse an existing payload tarball.
+
+## Get a token
+Issue command to get token before submitting:
+
+`htgettoken -a htvaultprod.fnal.gov -i emphatic`
 
 ## Job Submission Scripts
 
