@@ -23,7 +23,7 @@ To request membership:
 1. Submit an [Affiliation/Experiment/Collaboration Membership Request](
 https://fermi.servicenowservices.com/now/nav/ui/classic/params/target/com.glideapp.servicecatalog_cat_item_view.do%3Fv%3D1%26sysparm_id%3D9a35be8d1b42a550746aa82fe54bcb6f%26sysparm_link_parent%3Da5a8218af15014008638c2db58a72314%26sysparm_catalog%3De0d08b13c3330100c8b837659bba8fb4%26sysparm_catalog_view%3Dcatalog_default%26sysparm_view%3Dcatalog_default) to the Fermi Service Desk
 2. Select **Add**
-3. Under *Additional Affiliation* select "EMPHATIC"
+3. Under *Additional Affiliation* select `EMPHATIC`
 
 # Get the software
 
