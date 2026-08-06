@@ -50,4 +50,5 @@ To get started with the collaboration, join the EMPHATIC Slack workspace
 
 - What's a TOF? Is EMPHATIC an acronym? See the [Acronyms](Acronyms) page
 - [Computing Access](Computing-Access) — Fermilab accounts, GPVM login, build setup
+- [Known Quirks](Known-Quirks) — surprising behaviour in the code that looks like bugs but isn't
 - [Phase 2 Operations](Phase-2-Operations)
