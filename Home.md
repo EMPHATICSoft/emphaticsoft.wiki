@@ -45,6 +45,7 @@ To get started with the collaboration, join the EMPHATIC Slack workspace
 - [Architecture](Architecture) — data-flow overview and design choices
 - [Packages](Packages) — full package inventory, services table, utility libraries
 - [Unit Tests](Unit-Tests) — Boost.Test unit tests for pure-C++ algorithm layers
+- [Spack Developer Build](Spack-Developer-Build): build emphaticsoft with Spack on top of the CVMFS release (testing)
 
 ## Other
 
