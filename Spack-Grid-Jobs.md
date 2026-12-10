@@ -87,7 +87,7 @@ came from the tarball and none from the release, and the 20-event job ran in
 
 ## Open before this is supported
 
-- Review and merge `emphprod` `feature/gsdavies/spack-grid`.
+- Review and merge the `emphprod` change (`--build-system spack`).
 - **CPU.** The release is built for `x86_64_v3`, which needs AVX2. Check that
   the sites we use offer it, or add a job requirement.
 - A real test: `jobsub_submit` onsite, then offsite.
