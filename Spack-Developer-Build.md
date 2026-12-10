@@ -146,6 +146,116 @@ git commit -am "Describe the change"
 git push -u origin HEAD
 ```
 
+## Adding a package to emphaticsoft
+
+Each package is a top-level directory with its own `CMakeLists.txt`. To add
+one, for example `MyPkg` with an analyzer module:
+
+```
+MyPkg/
+  CMakeLists.txt
+  MyAnalyzer_module.cc
+  myanalyzer_job.fcl
+```
+
+`MyPkg/CMakeLists.txt`, following `Demo/CMakeLists.txt`:
+
+```cmake
+cet_build_plugin(MyAnalyzer art::module
+  LIBRARIES REG
+    RawData
+    RecoBase
+    art_root_io::TFileService_service
+    messagefacility::MF_MessageLogger
+    ROOT::Hist
+)
+install_headers()
+install_fhicl()
+install_source()
+```
+
+Then add `add_subdirectory(MyPkg)` to the top-level `CMakeLists.txt`, in
+alphabetical order with the others, and run `spack install` in your
+development environment. The plugin is called
+`libMyPkg_MyAnalyzer_module.so` and art finds it by `module_type: MyAnalyzer`.
+
+If the package needs an optional dependency (Millepede, libtorch, the beam
+database), put the `add_subdirectory` inside the matching `if(EMPH_...)` block.
+
+## Your own package, outside emphaticsoft
+
+For analysis code that does not belong in emphaticsoft, build a small CMake
+project against the release. No development area is needed, and it builds in
+seconds. A worked example, tested on 2026-12-08, is a two-level project:
+
+```
+myana/
+  CMakeLists.txt
+  MyAna/
+    CMakeLists.txt
+    SSDCount_module.cc
+    ssdcount_job.fcl
+```
+
+Top-level `myana/CMakeLists.txt`:
+
+```cmake
+cmake_minimum_required(VERSION 3.20 FATAL_ERROR)
+find_package(cetmodules REQUIRED)
+project(myana VERSION 0.1.0 LANGUAGES CXX)
+include(CetCMakeEnv)
+cet_cmake_env()
+find_package(emphaticsoft REQUIRED)
+find_package(art REQUIRED EXPORT)
+find_package(messagefacility REQUIRED)
+include(BuildPlugins)
+add_subdirectory(MyAna)
+```
+
+`myana/MyAna/CMakeLists.txt`:
+
+```cmake
+cet_build_plugin(SSDCount art::module
+  LIBRARIES REG emphaticsoft::RawData messagefacility::MF_MessageLogger)
+install_fhicl()
+```
+
+Link to emphaticsoft libraries as `emphaticsoft::<Package>`, for example
+`emphaticsoft::RawData` or `emphaticsoft::RecoBase`.
+
+Build and run it:
+
+```bash
+source /cvmfs/emphatic.opensciencegrid.org/spack/v1.1.1/setup-env.sh
+spack env activate emphaticsoft-env
+spack load emphaticsoft
+GCC=$(spack find --format "{prefix}" gcc@12.5.0 | head -1)
+export CC=$GCC/bin/gcc CXX=$GCC/bin/g++
+
+cmake -S myana -B myana-build -G Ninja -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_INSTALL_PREFIX=$PWD/myana-install
+cmake --build myana-build -j 8 && cmake --install myana-build
+
+export CET_PLUGIN_PATH=$PWD/myana-install/lib:$CET_PLUGIN_PATH
+export LD_LIBRARY_PATH=$PWD/myana-install/lib:$LD_LIBRARY_PATH
+export FHICL_FILE_PATH=$PWD/myana-install/fcl:$FHICL_FILE_PATH
+art -c ssdcount_job.fcl -s sim.dig.root
+```
+
+Three things that go wrong:
+
+- **Compiler.** Without `CC`/`CXX`, CMake picks the system `g++` 11.5, not the
+  gcc 12.5.0 the release was built with. Set them as above.
+- **Module at the top level.** Put modules in a subdirectory. A module in the
+  project's top directory gets the library name `lib._SSDCount_module.so`, and
+  art cannot find it.
+- **`spack load cmake` fails** with "matches multiple packages". You do not need
+  it: `spack env activate` already puts the release's `cmake` on your `PATH`.
+
+## Grid jobs
+
+Not supported yet. See [Spack Grid Jobs](Spack-Grid-Jobs).
+
 ## Test it
 
 Check the environment:
