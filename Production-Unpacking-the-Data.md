@@ -63,6 +63,9 @@ multiple files that must be merged before unpacking into art format.
 
 ### 1. Merge raw SSD FER files
 
+> **Merger fix (v07.04.00):** `SSD_FERMerger` on main lines up the boards by absolute trigger number and keeps the upper timestamp bits across subrun files. All Phase 1b and Phase 1c SSD data are re-merged with it: use `/exp/emph/data/production/prod7.04/ssdMerged/<run_no>/`, not older merges (those shift whole SSD boards by events in ~13 % of Phase 1c subruns).
+> You only need to merge yourself for new raw data. Keep the neighbouring subrun files there: a board's first or last triggers can sit in the next or previous file.
+
 Update the scripts in
 [SSD_FERMerger](https://github.com/EMPHATICSoft/emphaticsoft/tree/main/SSD_FERMerger):
 
@@ -127,3 +130,7 @@ for run in $(ls artdaq-ssdOnly); do
   done
 done
 ```
+
+## Production-size grid unpack
+
+For a whole production (thousands of subruns), use [`grid_unpack/unpack.sh`](https://github.com/EMPHATICSoft/emphprod/tree/main/emphproduction/scripts/grid_unpack) in emphprod. It runs one grid job per subrun with the time-sync unpacker (v07.04.00 or later) and does the steps around `submit_emph_art.py`: input lists (raw file, neighbouring raw files, merged SSD files), staging to PNFS, submission, sync-flag monitoring, and collection into `<dest>/<run>/`. prod7.04 was made with it. Steps and settings are in its README.
